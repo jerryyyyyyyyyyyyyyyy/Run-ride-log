@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/garmin.js": { "maxDuration": 60 },
+    "api/laps.js": { "maxDuration": 30 }
+  }
+}
