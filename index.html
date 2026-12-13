@@ -188,22 +188,22 @@ details.pgt table{background:var(--bg)}
 <p class="kick"></p>
 <h2>Taipei Half</h2>
 <div class="cd"><b id="dleft">7</b><span id="dlab">days to go</span></div>
-<div class="trio"><div><b>1:40:00</b><span>Target</span></div><div><b>4:44</b><span>Goal pace /km</span></div><div><b>≈ 1:39:30</b><span>Predicted</span></div></div>
+<div class="trio"><div><b>1:45:00</b><span>Race plan · 4:59/km</span></div><div><b>1:45–1:47</b><span>Predicted</span></div><div><b>1:47:06</b><span>Best half, Sep 2026</span></div></div>
 <ol class="splits">
-<li><small>0–5 km</small><b>4:48</b><span>Hold back · 24:05</span></li>
-<li><small>5–10 km</small><b>4:43</b><span>Settle · 47:40</span></li>
-<li><small>10–16 km</small><b>4:43</b><span>Work · 1:16:00</span></li>
-<li><small>16–21.1 km</small><b>4:40</b><span>Race · 1:40:00</span></li></ol>
-<p class="rfoot">Sun 20 Dec · 07:00 · Taipei City Hall · watch reads long, so aim for 4:41</p>
+<li><small>0–5 km</small><b>5:05</b><span>Hold back · 25:25</span></li>
+<li><small>5–10 km</small><b>4:58</b><span>Settle · 50:15</span></li>
+<li><small>10–16 km</small><b>4:58</b><span>Work · 1:20:03</span></li>
+<li><small>16–21.1 km</small><b>4:52</b><span>Race · 1:45:00</span></li></ol>
+<p class="rfoot">Sun 20 Dec · 07:00 · Taipei City Hall · watch reads long, so aim for 4:55 · 1:40 needs 4:44/km: next season's goal</p>
 </div></section>
 
 <section class="slide tint" id="coach" data-t="Coach"><div class="wrap">
 <p class="kick"></p>
 <h2>Coach's read</h2>
 <div class="cols3">
-<div><h3 class="ok">✓ Working</h3><ul><li><b>1.3%</b><span>HR drift on the 16.7 km long run</span></li><li><b>3:40/km</b><span>1-minute repeats, 30 Nov</span></li><li><b>730 m/h</b><span>Best bike climb, 17 Nov</span></li></ul></div>
-<div><h3 class="lim">! Limiting</h3><ul><li><b>149–159 bpm</b><span>Every run, easy or hard</span></li><li><b>16 km</b><span>Running a week</span></li><li><b>5 h 58</b><span>Average sleep</span></li></ul></div>
-<div><h3>→ Fix</h3><ul><li><b>≤ 145 bpm</b><span>On every easy run</span></li><li><b>7–8 h</b><span>Sleep, every night this week</span></li><li><b>Taper</b><span>No big last run</span></li></ul></div>
+<div><h3 class="ok">✓ Working</h3><ul><li><b>1:47:06</b><span>Best half, 20 Sep · 14 min faster than Taipei 2025</span></li><li><b>59</b><span>VO2 max, up from 53 in Nov 2025</span></li><li><b>1.3%</b><span>HR drift over 16.7 km, 26 Nov</span></li></ul></div>
+<div><h3 class="lim">! Limiting</h3><ul><li><b>1 run</b><span>In all of October</span></li><li><b>149–160 bpm</b><span>Every road run since Nov · Sep easy runs were 135–137</span></li><li><b>5 h 58</b><span>Average sleep, last 30 days</span></li></ul></div>
+<div><h3>→ Fix</h3><ul><li><b>1:45</b><span>Race for a PB, not 1:40</span></li><li><b>≤ 145 bpm</b><span>Easy runs until race day</span></li><li><b>7–8 h</b><span>Sleep, every night this week</span></li></ul></div>
 </div>
 <div class="zones" aria-label="Running heart-rate zones">
 <div style="border-color:#f3b9ab"><b>≤ 145</b><span>Easy · easy runs</span></div>
@@ -330,8 +330,9 @@ const tag=a=>a.t==='run'&&a.km>0&&a.up/a.km>20?'Trail / hike':'';
 let IMP=[];try{IMP=JSON.parse(localStorage.getItem('rrlog-import-v1')||'[]')}catch(e){IMP=[]}
 let ALL=[],range=0,sport='all',vm='km',shown=40,cur=null,LIVE=null,WL=WELL,VO2=['59','9 Dec'];
 const nz=(v,f)=>v==null||Number.isNaN(v)?'–':f(v);
+const HIDE=new Set(['19268599781']); // 28 May 2025: 100 km over 19 h, watch left recording
 const build=()=>{let src=BASE;if(LIVE){const bm=new Map(BASE.map(a=>[a.id,a]));LIVE.forEach(a=>{const b=bm.get(a.id);if(b){if(!a.L&&b.L)a.L=b.L;if(a.dec==null&&b.dec!=null)a.dec=b.dec}});const ids=new Set(LIVE.map(a=>a.id));src=LIVE.concat(BASE.filter(a=>!ids.has(a.id)))}
-  const seen=new Set(src.map(a=>a.t+a.d));ALL=src.concat(IMP.filter(a=>!seen.has(a.t+a.d))).map(a=>(a.dt=pd(a.d),a)).filter(a=>a.dt).sort((a,b)=>a.dt-b.dt)};
+  src=src.filter(a=>!HIDE.has(a.id));const seen=new Set(src.map(a=>a.t+a.d));ALL=src.concat(IMP.filter(a=>!seen.has(a.t+a.d))).map(a=>(a.dt=pd(a.d),a)).filter(a=>a.dt).sort((a,b)=>a.dt-b.dt)};
 const inRange=()=>{if(!range)return ALL;const c=Date.now()-range*864e5;return ALL.filter(a=>a.dt>=c)};
 
 function overview(){
@@ -592,7 +593,7 @@ const roC=new ResizeObserver(()=>draw.cum());roC.observe($('#cum'));
 const roV=new ResizeObserver(()=>draw.vol());roV.observe($('#vol'));
 const roS=new ResizeObserver(()=>draw.spl());roS.observe($('#spl'));
 const roP=new ResizeObserver(()=>drawPg());roP.observe($('#pg'));
-const WEEK=[['2026-12-10','Easy 30–35 min at ≤145 bpm, or rest'],['2026-12-11','Rest, or a 45 min easy spin'],['2026-12-12','Rehearsal · 3 km easy, 7 km at 4:44, 2 km easy',1],['2026-12-13','Easy flat ride, 60–75 min'],['2026-12-14','Rest'],['2026-12-15','3 × 2 km at 4:40, 2 min jog between',1],['2026-12-16','Easy 35 min + 4 strides'],['2026-12-17','Easy 25 min with 3 × 1 km at 4:44'],['2026-12-18','Rest · carbs at every meal'],['2026-12-19','Shakeout 15–20 min · bib · bed by 21:30'],['2026-12-20','Race 07:00 · gels at 8 and 15 km',2]];
+const WEEK=[['2026-12-10','Easy 30–35 min at ≤145 bpm, or rest'],['2026-12-11','Rest, or a 45 min easy spin'],['2026-12-12','Rehearsal · 3 km easy, 7 km at race pace, 2 km easy',1],['2026-12-13','Easy flat ride, 60–75 min'],['2026-12-14','Rest'],['2026-12-15','3 × 2 km at 4:50, 2 min jog between',1],['2026-12-16','Easy 35 min + 4 strides'],['2026-12-17','Easy 25 min with 3 × 1 km at 4:58'],['2026-12-18','Rest · carbs at every meal'],['2026-12-19','Shakeout 15–20 min · bib · bed by 21:30'],['2026-12-20','Race 07:00 · gels at 8 and 15 km',2]];
 function week(){const n=new Date(),td=n.getFullYear()+'-'+two(n.getMonth()+1)+'-'+two(n.getDate()),L=WEEK.filter(w=>w[0]>=td),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   $('#wk').innerHTML=L.length?L.map(w=>{const d=pd(w[0]),now=w[0]===td;return`<li class="${now?'now ':''}${w[2]===1?'key':w[2]===2?'race':''}"><b>${DN[d.getDay()]} ${d.getDate()}</b><span>${esc(w[1])}${now?'<em>Today</em>':''}</span></li>`}).join(''):'<li><b>Done</b><span>Race over. Rest up.</span></li>'}
 week();
