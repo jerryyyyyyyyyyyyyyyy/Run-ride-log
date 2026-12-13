@@ -4,272 +4,290 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Run and ride log</title>
-<meta name="claude:search" content="A personal training log and coaching review for running and cycling built from Garmin watch data. It shows a coach's verdict with a half-marathon race plan and pacing, cumulative distance, personal records, weekly volume, lap splits, running form and recovery metrics, and has a searchable activity list. A Garmin data export can be dropped in to add older history. Red and blue charts on white, like a race results sheet.">
+<meta name="claude:search" content="A minimal running and cycling log built from Garmin watch data, laid out as slides: overview, Taipei Half race plan, coach's read, race week, personal bests, volume, progress charts, activity splits, running form, recovery, every session and history import.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap">
 <style>
-/* VOICE everyday sport, proud and exact: a race-day results sheet for one athlete
-   IDEA the printed results board and race bib: big condensed numerals, track red for running, cobalt for riding
-   PICTURE cumulative distance as one stacked mass climbing to today, run under ride, each outing stamped on lanes below
-   COLOUR white ground, ink black, tartan red #e0452b, cobalt #1f55d0; light theme only, as asked
-   TYPE Barlow Condensed 700/800 for numerals and titles + Barlow for text
-   LAYOUT laptop: title + figure column left (1/3), chart right (2/3); 720px: figures in a row above chart; phone: title, chart, figures */
-:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#5d5f63;--rule:#e3e3e0;--panel:#f5f5f2;--run:#e0452b;--ride:#1f55d0;--runs:#fbe3dd;--rides:#dfe7fb;--good:#1d7a4c}
+/* VOICE quiet, exact, proud: a race-day results board with the words taken out
+   IDEA one idea per slide: each page owns one title, one big number, one chart
+   COLOUR white ground, ink, track red #e0452b for running, cobalt #1f55d0 for riding; the race slide alone goes dark
+   TYPE Barlow Condensed 700/800 for numerals and titles + Barlow for the few words left
+   LAYOUT slim sticky header with the slide list, one slide on screen, a pill pager bottom right; arrows, keys and swipe move between slides */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#686a6e;--rule:#e6e6e3;--panel:#f6f6f3;--run:#e0452b;--ride:#1f55d0;--runs:#fbe3dd;--rides:#dfe7fb;--good:#1d7a4c}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
-h1{font-size:clamp(34px,4.6vw,52px);line-height:1.02;margin:0 0 10px;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(28px,3vw,36px);line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
-h3{font-size:22px;margin:0 0 8px;font-weight:700}
-p{margin:0 0 12px;max-width:68ch}
+[hidden]{display:none!important}
+html{scroll-padding-top:57px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(44px,6.4vw,80px);line-height:.92;font-weight:800;margin-bottom:28px;text-wrap:balance}
+h3{font-size:22px;font-weight:700;margin-bottom:10px}
+p{margin:0 0 12px}
 a{color:inherit}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lede{color:var(--mute);font-size:17px}
-.top{position:sticky;top:0;z-index:5;background:var(--run);color:#fff}
-.top .wrap{display:flex;gap:18px;align-items:center;padding:10px max(5vw,16px);max-width:none}
-.brand{font:800 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap;flex:none}
-.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
-.nav a{flex:none;text-decoration:none;padding:8px 10px;border-radius:6px;font-weight:600;font-size:15px}
-.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.18);outline:none}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(20px,3vw,44px);align-items:stretch}
-.figs{display:grid;gap:14px;align-content:start}
-.fg{border-top:2px solid var(--ink);padding-top:6px}
-.fg b{display:block;font:800 clamp(34px,4vw,46px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
-.fg span{color:var(--mute);font-size:15px}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .in{display:flex;align-items:center;gap:18px;height:56px;padding:0 max(4vw,16px)}
+.brand{font:800 21px/1 "Barlow Condensed",sans-serif;white-space:nowrap;flex:none;text-decoration:none}
+.brand i{font-style:normal;color:var(--run)}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.nav.nsl{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 92%,transparent)}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;padding:17px 8px 15px;font-size:14px;font-weight:500;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--run)}
+.nav a:focus-visible{outline:3px solid var(--ride);outline-offset:-3px}
+.sync{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);white-space:nowrap;flex:none;cursor:help}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.sync.live i{background:var(--good)}.sync.off i{background:#c98a1b}
+.slide{min-height:calc(100svh - 57px);padding:clamp(32px,7vh,80px) max(5vw,16px) 104px}
+.slide[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.slide:not([hidden]) .wrap{animation:in .45s ease-out both}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+.wrap{max-width:1200px;margin:0 auto}
+.kick{font-size:13px;color:var(--mute);margin-bottom:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.kick b{color:var(--run);margin-right:10px}
+.tint{background:var(--panel)}
+.blue{background:#f1f4fb}
+.dark{background:#111;color:#fff}.dark .kick{color:#8f9195}
+.sub{color:var(--mute);font-size:17px;margin:14px 0 26px}
+.bar{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.bar h2{margin-bottom:6px}
+.pager{position:fixed;right:max(2vw,12px);bottom:16px;z-index:9;display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--rule);border-radius:99px;padding:4px;box-shadow:0 6px 22px rgba(0,0,0,.08)}
+.pager button{all:unset;cursor:pointer;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-size:19px;color:var(--ink)}
+.pager button:hover{background:var(--panel)}
+.pager button:disabled{opacity:.22;cursor:default;background:none}
+.pager button:focus-visible{outline:3px solid var(--ride)}
+.pager span{font:600 14px Barlow,sans-serif;font-variant-numeric:tabular-nums;color:var(--mute);padding:0 6px;white-space:nowrap}
+/* overview */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.big{font:800 clamp(84px,11vw,156px)/.84 "Barlow Condensed",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.big small{font-size:.3em;font-weight:700;color:var(--mute);margin-left:8px;letter-spacing:0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.fg{border-top:2px solid var(--ink);padding-top:8px}
+.fg b{display:block;font:800 clamp(28px,3vw,38px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.fg span{color:var(--mute);font-size:14px}
 .fg.r b{color:var(--run)}.fg.b b{color:var(--ride)}
-.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
-.chip.run{background:var(--runs);color:var(--run)}.chip.ride{background:var(--rides);color:var(--ride)}.chip.x{background:var(--panel);color:var(--mute)}
-.fig{position:relative;min-height:380px}
+.fig{position:relative;min-height:440px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 svg text{font:14px Barlow,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 svg .big{font:800 22px "Barlow Condensed",sans-serif}
-.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;flex-wrap:wrap}
-.seg button{font:600 15px Barlow,sans-serif;border:0;background:none;color:var(--ink);padding:0 14px;min-height:44px;cursor:pointer}
+/* race */
+.cd{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:0 0 40px}
+.cd b{font:800 clamp(110px,16vw,210px)/.78 "Barlow Condensed",sans-serif;color:var(--run);letter-spacing:-.03em}
+.cd span{font:700 clamp(26px,3vw,38px) "Barlow Condensed",sans-serif;color:#cfd0d2}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid #333;padding-top:20px;max-width:780px}
+.trio b{display:block;font:800 clamp(30px,4vw,50px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.trio span{color:#9a9ca0;font-size:14px}
+.splits{list-style:none;padding:0;margin:40px 0 16px;display:grid;grid-template-columns:5fr 5fr 6fr 5.1fr;gap:4px}
+.splits li{background:#1c1c1c;padding:14px 16px 16px;border-top:3px solid var(--run)}
+.splits li:last-child{background:var(--run)}
+.splits small{display:block;color:#9a9ca0;font-size:13px}.splits li:last-child small{color:#ffd9d0}
+.splits b{display:block;font:700 30px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.splits span{color:#d4d5d7;font-size:14px}.splits li:last-child span{color:#fff}
+.rfoot{color:#9a9ca0;font-size:14px;margin:0}
+/* coach */
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,44px)}
+.cols3 h3{font-size:16px;font:600 14px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.cols3 .ok{color:var(--good)}.cols3 .lim{color:#a3480f}
+.cols3 ul{list-style:none;margin:0;padding:0}
+.cols3 li{padding:14px 0;border-top:1px solid var(--rule)}
+.cols3 li b{display:block;font:800 clamp(30px,3.2vw,40px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.cols3 li span{color:var(--mute);font-size:14px}
+.zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:44px}
+.zones div{padding:12px 14px;background:var(--bg);border-top:4px solid}
+.zones b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.zones span{font-size:13px;color:var(--mute)}
+.fine{font-size:13px;color:var(--mute);margin-top:18px}
+/* week */
+.wk{list-style:none;margin:0;padding:0;max-width:860px}
+.wk li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:15px 0;border-top:1px solid var(--rule);align-items:baseline}
+.wk li b{font:700 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap;color:var(--mute)}
+.wk li span{font-size:17px}
+.wk li.key span{font-weight:600}
+.wk li.now b{color:var(--ink)}
+.wk li.race b,.wk li.race span{color:var(--run);font-weight:600}
+.wk em{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:2px 7px;border-radius:99px;margin-left:8px;vertical-align:2px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.pills span{padding:6px 14px;border:1px solid var(--rule);border-radius:99px;font-size:14px}
+/* shared pieces */
+.chip{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.run{background:var(--runs);color:var(--run)}.chip.ride{background:var(--rides);color:var(--ride)}.chip.x{background:var(--panel);color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:99px;overflow:hidden;flex-wrap:wrap;background:var(--bg)}
+.seg button{font:600 14px Barlow,sans-serif;border:0;background:none;color:var(--ink);padding:0 16px;min-height:40px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg button:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ride);outline-offset:2px}
-.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
-.alt{background:var(--panel)}
-.rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
-.rec h3{display:flex;gap:10px;align-items:center}
+.rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5vw,72px)}
+.rec h3{margin-bottom:6px}
 .rl{list-style:none;margin:0;padding:0}
-.rl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule);align-items:baseline}
-.rl li b{font:800 clamp(30px,3.6vw,42px)/1 "Barlow Condensed",sans-serif;white-space:nowrap;grid-row:span 2;align-self:center}
+.rl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-top:1px solid var(--rule);align-items:baseline}
+.rl li b{font:800 clamp(30px,3.6vw,44px)/1 "Barlow Condensed",sans-serif;white-space:nowrap;grid-row:span 2;align-self:center}
 .rl .run b{color:var(--run)}.rl .ride b{color:var(--ride)}
-.rl small{color:var(--mute);font-size:14px}
+.rl small{color:var(--mute);font-size:13px}
 .rl button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
 .rl button:focus-visible{outline:3px solid var(--ride)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
-.dt{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px 18px;margin:14px 0}
-.dt div{border-top:1px solid var(--rule);padding-top:4px}
-.dt b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
-.dt span{color:var(--mute);font-size:14px}
-select,input[type=search]{font:16px Barlow,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.dt{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px 20px;margin:0 0 26px}
+.dt div{border-top:1px solid var(--rule);padding-top:6px}
+.dt b{display:block;font:700 28px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.dt span{color:var(--mute);font-size:13px}
+select,input[type=search]{font:15px Barlow,sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:99px;background:var(--bg);color:var(--ink)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
-th{font-weight:600;color:var(--mute);font-size:14px;white-space:nowrap}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:13px;white-space:nowrap}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tbody tr:hover{background:var(--panel)}
 td button{all:unset;cursor:pointer;font-weight:600}
 td button:focus-visible{outline:3px solid var(--ride)}
 tr.sel{background:var(--panel)}
-.sl{display:flex;height:14px;border-radius:3px;overflow:hidden;min-width:60px;background:var(--rule)}
+.sl{display:flex;height:12px;border-radius:3px;overflow:hidden;min-width:60px;background:var(--rule)}
 .sl i{display:block;height:100%}
-.note{font-size:14px;color:var(--mute)}
-.sync{display:flex;align-items:flex-start;gap:8px;margin:-4px 0 16px;font-size:14px;color:var(--mute)}.sync i{width:9px;height:9px;margin-top:6px;border-radius:50%;background:var(--rule);flex:none}.sync.live i{background:var(--good)}.sync.off i{background:#c98a1b}
-.drop{border:2px dashed var(--rule);border-radius:12px;padding:28px;display:grid;gap:10px;justify-items:start}
+.note{font-size:13px;color:var(--mute)}
+.drop{border:2px dashed #d6d6d2;border-radius:16px;padding:36px;display:grid;gap:14px;justify-items:start;background:var(--bg);align-self:start}
 .drop.on{border-color:var(--ride);background:var(--rides)}
-.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.btn{font:600 15px Barlow,sans-serif;min-height:42px;padding:0 20px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--rule)}
-ol{padding-left:20px;margin:0 0 12px}ol li{margin-bottom:6px}
-.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin:20px 0 8px}
-.c3>div{background:var(--panel);border-radius:10px;padding:18px 20px}
-.c3 h3{font-size:22px}.c3 ul{margin:0;padding-left:18px}.c3 li{margin-bottom:8px}
-.verdict{font-size:19px;max-width:72ch}
-.k{font:700 20px/1.2 "Barlow Condensed",sans-serif;white-space:nowrap}
-.cr h3{margin-top:8px}.cr p{max-width:none}
-td.wk{white-space:nowrap;font-weight:600}
-footer{border-top:1px solid var(--rule)}
-.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:6px}
-.pc{position:relative;border:1px solid var(--rule);border-radius:12px;padding:14px 16px 10px;background:var(--bg)}
+.arrow{font-weight:600;text-underline-offset:4px}
+/* progress */
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pc{position:relative;border-radius:14px;padding:16px 18px 12px;background:var(--bg)}
 .pch{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.pc h3{font-size:20px;margin:0}
-.pcv{font:700 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
-.pcd{margin:6px 0 0;font-size:14px;color:var(--mute);min-height:22px}
+.pc h3{font:600 15px Barlow,sans-serif;margin:0;color:var(--mute)}
+.pcv{font:800 30px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.pcd{margin:6px 0 0;font-size:13px;color:var(--mute);min-height:20px}
 .pcd b{font-weight:600}.pcd .gd{color:var(--good)}.pcd .bd{color:#a3480f}.pcd .nt{color:var(--ink)}
-.pc svg{display:block;width:100%;height:172px;overflow:visible;margin-top:8px;touch-action:pan-y}
-.pc .hint{font-size:13px;color:var(--mute);margin:2px 0 0}
+.pc svg{display:block;width:100%;height:160px;overflow:visible;margin-top:8px;touch-action:pan-y}
+.pc .hint{font-size:12px;color:var(--mute);margin:2px 0 0}
 .pc svg text{font-size:12px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:6px;z-index:3;max-width:240px;display:grid;gap:1px}
 .tip b{font:700 18px/1.1 "Barlow Condensed",sans-serif}.tip span{opacity:.82}
-.pgf{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 14px}
-details.pgt{margin-top:18px}details.pgt summary{cursor:pointer;font-weight:600;min-height:32px}
-@media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.pg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.c3{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(auto-fit,minmax(9em,1fr));order:2}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.rec{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}table{font-size:13px}th,td{padding:6px 4px}.brand{font-size:19px}}
+.pgf{display:flex;gap:10px;flex-wrap:wrap}
+details.pgt{margin-top:22px}details.pgt summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px}
+details.pgt table{background:var(--bg)}
+@media(max-width:1000px){.nav a{padding-inline:6px}}
+@media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.two,.cols3{grid-template-columns:minmax(0,1fr)}.cols3{gap:8px}.splits{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:340px}}
+@media(max-width:600px){.pg{grid-template-columns:minmax(0,1fr)}.rec{grid-template-columns:minmax(0,1fr)}.zones{grid-template-columns:repeat(2,minmax(0,1fr))}.trio{gap:12px}.wk li{grid-template-columns:70px minmax(0,1fr);gap:12px}.wk li span{font-size:15px}table{font-size:13px}th,td{padding:7px 5px}.sync span{display:none}.top .in{gap:12px}.fig{min-height:300px}.drop{padding:24px}}
 @media(prefers-reduced-motion:no-preference){.grow{transform-box:fill-box;animation:g .9s ease-out both;transform-origin:bottom}@keyframes g{from{transform:scaleY(0)}}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><span class="brand">Run &amp; ride log</span>
-<nav class="nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#coach">Coach</a><a href="#records">Records</a><a href="#volume">Volume</a><a href="#progress">Progress</a><a href="#activity">Activity</a><a href="#form">Running form</a><a href="#recovery">Recovery</a><a href="#log">All activities</a><a href="#import">Add history</a></nav></div></header>
+<header class="top"><div class="in"><a class="brand" href="#overview">Run <i>&amp;</i> ride</a>
+<nav class="nav" id="nav" aria-label="Slides"></nav>
+<span class="sync" id="sync" role="status" title="Checking Garmin for new sessions"><i></i><span>Checking…</span></span></div></header>
 
 <main>
-<section class="band" id="overview"><div class="wrap">
-<div class="hero">
+<section class="slide" id="overview" data-t="Overview"><div class="wrap hero">
 <div>
-<h1 id="ttl">Your running and riding, every kilometre</h1>
-<p class="lede" id="sub">Loading your Garmin activities…</p>
-<p class="sync" id="sync" role="status"><i></i><span>Checking Garmin for new sessions…</span></p>
-<div class="seg" role="group" aria-label="Time range" id="rng"><button data-r="0" aria-pressed="true">All</button><button data-r="365" aria-pressed="false">Year</button><button data-r="90" aria-pressed="false">90 days</button><button data-r="30" aria-pressed="false">30 days</button></div>
-<div class="figs" id="figs" style="margin-top:22px"></div>
+<p class="kick"></p>
+<h1 class="big"><span id="tot">0</span><small>km</small></h1>
+<p class="sub" id="sub">Loading…</p>
+<div class="seg" role="group" aria-label="Time range" id="rng"><button data-r="0" aria-pressed="true">All</button><button data-r="365" aria-pressed="false">Year</button><button data-r="90" aria-pressed="false">90 d</button><button data-r="30" aria-pressed="false">30 d</button></div>
+<div class="figs" id="figs"></div>
 </div>
-<div class="fig" style="min-height:440px"><svg id="cum" role="img" aria-label="Cumulative distance chart"></svg></div>
-</div>
+<div class="fig"><svg id="cum" role="img" aria-label="Cumulative distance chart"></svg></div>
 </div></section>
 
-
-<section class="band" id="coach" style="border-top:1px solid var(--rule)"><div class="wrap">
-<h2>Taipei Half, 20 Dec: 1:40 is within reach if you pace it right</h2>
-<p class="verdict">Your best recent 5 km (21:39) predicts about 1:39:30 for the half, right on your 100-minute target. Fitness is there; the risk is endurance at goal pace, because none of the runs Garmin has shared since 25 Oct holds 4:44/km for more than about 5 km. Your earlier races may tell a better story. Ten days out, you can't build more fitness. What you can do is arrive rested, rehearse the pace once, and run the first 5 km with discipline.</p>
-<div class="dt"><div><b>Sun 20 Dec</b><span>Half starts 07:00, Taipei City Hall</span></div><div><b id="dleft">10 days</b><span>To race day</span></div><div><b>1:40:00</b><span>Target</span></div><div><b>4:44/km</b><span>Goal pace (watch: aim 4:41)</span></div><div><b>≈ 1:39:30</b><span>Prediction from your 5 km</span></div></div>
-<div class="c3">
-<div><h3>What's working</h3><ul>
-<li><b>Aerobic durability.</b> The 26 Nov long run drifted only 1.3% over 16.7 km, and 23 Nov only 0.8%. Under 5% is the mark of a solid base.</li>
-<li><b>Top-end speed.</b> 1-minute repeats on 30 Nov all ran at 3:39 to 3:43/km, and the 22 Nov run closed at 3:43/km.</li>
-<li><b>Climbing on the bike.</b> Your 5 km climbing splits work out at 610 to 730 m/h (VAM), a strong club-rider level.</li>
-<li><b>Cross-training.</b> 244 km of riding adds aerobic volume without the pounding.</li></ul></div>
-<div><h3>What's limiting you</h3><ul>
-<li><b>Every run is "medium".</b> Road runs average 149 to 159 bpm whatever the plan says: the "Long Easy Run" averaged 153 bpm. Easy runs are too hard to recover from, and hard ones aren't hard enough.</li>
-<li><b>Low running volume.</b> About 16 km a week (69 km in 30 days, 2 runs a week), yet you went to 28.9 km on 1 Nov. It cost you: Training Effect 5.0 (overreaching), and pace sagged from 5:33 to 6:10/km at the same heart rate.</li>
-<li><b>Short sleep.</b> 5 h 58 average over the 7 nights recorded, with one of 4 h 07.</li></ul></div>
-<div><h3>Watch out</h3><ul>
-<li><b>Cramming.</b> Low weekly mileage tempts a big last run. Don’t: anything hard after Sunday only adds fatigue on race day.</li>
-<li><b>Cadence.</b> 153 to 162 spm on easy runs with 275 to 290 ms of ground contact: an overstriding risk as the mileage grows.</li>
-<li><b>Heart-rate data.</b> The 204 and 194 bpm peaks look like optical spikes. Your highest clean run readings are 181 to 182 bpm. A chest strap would make your zones trustworthy.</li></ul></div>
-</div>
-<div class="two cr" style="margin-top:28px">
-<div><h3><span class="chip run">Running</span> Where you are</h3>
-<div class="dt"><div><b>21:39</b><span>Best 5 km, from splits</span></div><div><b>≈ 45:10</b><span>10 km estimate</span></div><div><b>≈ 1:39:30</b><span>Half estimate</span></div><div><b>16 km</b><span>Running per week, 30-day average</span></div></div>
-<p>The estimates use the Riegel formula on your best 5 km, which came inside a progressive run rather than an all-out effort, so they are conservative. Garmin's VO2 max of 59 points to a higher ceiling. The gap between that number and your race times closes with consistent volume, not with more hard days.</p>
-<p>When you run fast your form transforms: cadence rises to 166 to 176 spm, ground contact drops to about 224 ms and your step reaches 1.4 to 1.6 m. Strides twice a week teach that rhythm at easy speeds.</p></div>
-<div><h3><span class="chip ride">Cycling</span> Where you are</h3>
-<div class="dt"><div><b>244 km</b><span>7 rides since 25 Oct</span></div><div><b>3,074 m</b><span>Climbed</span></div><div><b>610–730</b><span>VAM on climbs, m/h</span></div><div><b>124–126</b><span>HR on flat rides, bpm</span></div></div>
-<p>Your rides fall cleanly into two types: flat 40 to 65 km rides at 21 to 24 km/h, sitting nicely in zone 2 at around 125 bpm, and hilly rides of 680 to 950 m where the climbs push you to 145 to 155 bpm. That's a good mix. The best climb on record, 241 m in 19:51 on 17 Nov (728 m/h), is your benchmark.</p>
-<p>With no power meter or cadence sensor, heart rate is your only intensity gauge. A cadence sensor is cheap, and a power meter would let us set FTP and pace climbs properly.</p></div>
-</div>
-<div class="two cr" style="margin-top:12px">
-<div><h3>Race pacing plan</h3>
-<div class="scroll"><table><thead><tr><th>Section</th><th class="n">Pace</th><th class="n">Clock at end</th><th>How it should feel</th></tr></thead><tbody>
-<tr><td>0–5 km</td><td class="n">4:48–4:50</td><td class="n">≈ 24:05</td><td>Too easy. Crowds help hold you back</td></tr>
-<tr><td>5–10 km</td><td class="n">4:43</td><td class="n">≈ 47:40</td><td>Settled, HR around 160–165</td></tr>
-<tr><td>10–16 km</td><td class="n">4:43</td><td class="n">≈ 1:16:00</td><td>Working. Take your second gel</td></tr>
-<tr><td>16–21.1 km</td><td class="n">4:40 or faster</td><td class="n">1:40:00</td><td>Run by feel. Pass people</td></tr></tbody></table></div>
-<p class="note">Courses are measured on the shortest line, so your watch will likely read 21.3 to 21.4 km. Aim for 4:41 on the watch, or check the clock at each 5 km sign: 23:42, 47:24, 1:11:06, 1:34:48.</p></div>
-<div><h3>Your heart-rate zones</h3>
-<div class="scroll"><table><thead><tr><th>Zone</th><th class="n">Running</th><th class="n">Riding</th><th>Use this week</th></tr></thead><tbody>
-<tr><td>1–2 Easy</td><td class="n">≤ 145</td><td class="n">≤ 135</td><td>All easy runs and spins</td></tr>
-<tr><td>3 Steady</td><td class="n">146–158</td><td class="n">136–146</td><td>Avoid</td></tr>
-<tr><td>4 Threshold</td><td class="n">159–168</td><td class="n">147–158</td><td>Race pace, km 5 to 16</td></tr>
-<tr><td>5 Hard</td><td class="n">169+</td><td class="n">159+</td><td>Last 5 km only</td></tr></tbody></table></div>
-<p class="note">Provisional, from your highest clean readings (181–182 bpm). On race day trust pace first and heart rate second.</p></div>
-</div>
-<h3 style="margin-top:28px">Your 10 days to race day</h3>
-<p>Volume drops, intensity stays sharp, and the one key session is Saturday's rehearsal at race pace and race time.</p>
-<div class="scroll"><table><thead><tr><th>Day</th><th>Session</th><th>Why</th></tr></thead><tbody>
-<tr><td class="wk">Thu 10 Dec</td><td>Easy run 30–35 min, HR ≤ 145, or rest</td><td>Absorb yesterday's 5 km at 4:46</td></tr>
-<tr><td class="wk">Fri 11 Dec</td><td>Rest, or 45 min easy flat spin</td><td>Fresh legs for Saturday</td></tr>
-<tr><td class="wk">Sat 12 Dec</td><td>Race rehearsal, 07:00 start: 3 km easy, 7 km at 4:44/km, 2 km easy</td><td>Lock in the pace; test breakfast, shoes, gels</td></tr>
-<tr><td class="wk">Sun 13 Dec</td><td>Easy ride 60–75 min on the flat, HR ≤ 135</td><td>Blood flow without impact</td></tr>
-<tr><td class="wk">Mon 14 Dec</td><td>Rest</td><td></td></tr>
-<tr><td class="wk">Tue 15 Dec</td><td>2 km easy, 3 × 2 km at 4:40/km with 2 min jog, 2 km easy</td><td>Last quality session, slightly quicker than goal pace</td></tr>
-<tr><td class="wk">Wed 16 Dec</td><td>Easy run 35 min + 4 × 20 s strides</td><td></td></tr>
-<tr><td class="wk">Thu 17 Dec</td><td>Easy 25 min with 3 × 1 km at 4:44/km</td><td>Keeps the race rhythm in your legs</td></tr>
-<tr><td class="wk">Fri 18 Dec</td><td>Rest. Start eating more carbs: rice, noodles, bread at every meal</td><td>Fill glycogen stores</td></tr>
-<tr><td class="wk">Sat 19 Dec</td><td>Shakeout 15–20 min + 4 strides. Collect bib, lay out kit, in bed by 21:30</td><td></td></tr>
-<tr><td class="wk">Sun 20 Dec</td><td>Race. Up at 04:15, breakfast by 04:30 (rice ball or toast with banana, coffee if usual), gels at 8 and 15 km</td><td>1:40:00</td></tr>
-</tbody></table></div>
-<div class="two cr" style="margin-top:20px">
-<div><h3>Race-day rules</h3><ul>
-<li>Nothing new: shoes, socks, gels and breakfast must all have been tested on Saturday.</li>
-<li>Line up with the 1:40 group if there is one. Don't weave in the first kilometre: that's where 30 seconds disappear.</li>
-<li>Drink a few sips at every station; December mornings can still be humid.</li>
-<li>If you're past 48:40 at 10 km, more than a minute behind plan, hold steady and aim for a strong finish under 1:42 instead of chasing.</li></ul></div>
-<div><h3>The one thing to fix this week: sleep</h3>
-<p>You averaged under 6 hours on the nights your watch recorded. Seven to eight hours a night this week will help your race more than any session. Wear the watch to bed so you can see your HRV recover as the taper works.</p></div>
-</div>
-<p class="note" style="margin-top:10px">If you wake with your overnight HRV well below your usual ~33 ms, or a resting heart rate 5+ bpm above normal, swap that day's hard session for an easy one. Training advice from a data review, not medical advice: stop and get checked if anything hurts.</p>
+<section class="slide dark" id="race" data-t="Race"><div class="wrap">
+<p class="kick"></p>
+<h2>Taipei Half</h2>
+<div class="cd"><b id="dleft">7</b><span id="dlab">days to go</span></div>
+<div class="trio"><div><b>1:40:00</b><span>Target</span></div><div><b>4:44</b><span>Goal pace /km</span></div><div><b>≈ 1:39:30</b><span>Predicted</span></div></div>
+<ol class="splits">
+<li><small>0–5 km</small><b>4:48</b><span>Hold back · 24:05</span></li>
+<li><small>5–10 km</small><b>4:43</b><span>Settle · 47:40</span></li>
+<li><small>10–16 km</small><b>4:43</b><span>Work · 1:16:00</span></li>
+<li><small>16–21.1 km</small><b>4:40</b><span>Race · 1:40:00</span></li></ol>
+<p class="rfoot">Sun 20 Dec · 07:00 · Taipei City Hall · watch reads long, so aim for 4:41</p>
 </div></section>
 
-<section class="band alt" id="records"><div class="wrap">
-<h2>Personal records</h2>
-<p class="lede" id="recL">These only cover what Garmin has shared since 25 Oct 2026, so older races, including your half-marathon PB, aren't here yet: <a href="#import">import your history</a> to add them. Best efforts come from lap splits, so a “fastest 21.1 km” can be a stretch inside a longer run rather than a race. Tap one to open that activity.</p>
-<div class="rec"><div><h3><span class="chip run">Runner</span></h3><ul class="rl" id="recRun"></ul></div><div><h3><span class="chip ride">Cyclist</span></h3><ul class="rl" id="recRide"></ul></div></div>
+<section class="slide tint" id="coach" data-t="Coach"><div class="wrap">
+<p class="kick"></p>
+<h2>Coach's read</h2>
+<div class="cols3">
+<div><h3 class="ok">✓ Working</h3><ul><li><b>1.3%</b><span>HR drift on the 16.7 km long run</span></li><li><b>3:40/km</b><span>1-minute repeats, 30 Nov</span></li><li><b>730 m/h</b><span>Best bike climb, 17 Nov</span></li></ul></div>
+<div><h3 class="lim">! Limiting</h3><ul><li><b>149–159 bpm</b><span>Every run, easy or hard</span></li><li><b>16 km</b><span>Running a week</span></li><li><b>5 h 58</b><span>Average sleep</span></li></ul></div>
+<div><h3>→ Fix</h3><ul><li><b>≤ 145 bpm</b><span>On every easy run</span></li><li><b>7–8 h</b><span>Sleep, every night this week</span></li><li><b>Taper</b><span>No big last run</span></li></ul></div>
+</div>
+<div class="zones" aria-label="Running heart-rate zones">
+<div style="border-color:#f3b9ab"><b>≤ 145</b><span>Easy · easy runs</span></div>
+<div style="border-color:#ea8a73"><b>146–158</b><span>Steady · avoid</span></div>
+<div style="border-color:#e0452b"><b>159–168</b><span>Threshold · race km 5–16</span></div>
+<div style="border-color:#9e2c17"><b>169+</b><span>Hard · last 5 km</span></div></div>
+<p class="fine">Running heart-rate zones, bpm. From your data, not medical advice.</p>
 </div></section>
 
-<section class="band" id="volume"><div class="wrap">
-<div class="bar"><div><h2 id="volT">Weekly volume</h2><p class="lede" style="margin:0" id="volS"></p></div>
+<section class="slide" id="week" data-t="Week"><div class="wrap">
+<p class="kick"></p>
+<h2>Race week</h2>
+<ul class="wk" id="wk"></ul>
+<div class="pills"><span>Nothing new on race day</span><span>Start with the 1:40 group</span><span>Sip at every station</span></div>
+</div></section>
+
+<section class="slide" id="records" data-t="Records"><div class="wrap">
+<p class="kick"></p>
+<h2>Personal bests</h2>
+<div class="rec"><div><h3><span class="chip run">Run</span></h3><ul class="rl" id="recRun"></ul></div><div><h3><span class="chip ride">Ride</span></h3><ul class="rl" id="recRide"></ul></div></div>
+</div></section>
+
+<section class="slide tint" id="volume" data-t="Volume"><div class="wrap">
+<p class="kick"></p>
+<div class="bar"><div><h2 id="volT">Weekly distance</h2><p class="note" style="margin:0;font-size:15px" id="volS"></p></div>
 <div class="seg" role="group" aria-label="Volume measure" id="vm"><button data-m="km" aria-pressed="true">Distance</button><button data-m="h" aria-pressed="false">Time</button><button data-m="up" aria-pressed="false">Climbing</button></div></div>
-<div class="fig" style="min-height:300px"><svg id="vol" role="img" aria-label="Volume per period"></svg></div>
+<div class="fig" style="min-height:min(56vh,480px)"><svg id="vol" role="img" aria-label="Volume per period"></svg></div>
 </div></section>
 
-<section class="band" id="progress" style="border-top:1px solid var(--rule)"><div class="wrap">
-<h2>Progress over time</h2>
-<p class="lede" id="pgS"></p>
-<div class="pgf"><div class="seg" role="group" aria-label="Sport" id="pgSp"><button data-s="run" aria-pressed="true">Running</button><button data-s="ride" aria-pressed="false">Cycling</button></div>
-<div class="seg" role="group" aria-label="Progress time range" id="pgR"><button data-r="0" aria-pressed="true">All</button><button data-r="365" aria-pressed="false">Year</button><button data-r="182" aria-pressed="false">6 months</button><button data-r="90" aria-pressed="false">90 days</button></div></div>
+<section class="slide tint" id="progress" data-t="Progress"><div class="wrap">
+<p class="kick"></p>
+<div class="bar"><div><h2>Trends</h2><p class="note" style="margin:0;font-size:15px" id="pgS"></p></div>
+<div class="pgf"><div class="seg" role="group" aria-label="Sport" id="pgSp"><button data-s="run" aria-pressed="true">Run</button><button data-s="ride" aria-pressed="false">Ride</button></div>
+<div class="seg" role="group" aria-label="Progress time range" id="pgR"><button data-r="0" aria-pressed="true">All</button><button data-r="365" aria-pressed="false">1 y</button><button data-r="182" aria-pressed="false">6 m</button><button data-r="90" aria-pressed="false">90 d</button></div></div></div>
 <div class="pg" id="pg"></div>
-<details class="pgt"><summary>Monthly averages as a table</summary><div class="scroll"><table id="pgTab"></table></div></details>
-<p class="note" id="pgN" style="margin-top:10px"></p>
+<details class="pgt"><summary>Monthly table</summary><div class="scroll"><table id="pgTab"></table></div></details>
 </div></section>
 
-<section class="band alt" id="activity"><div class="wrap">
-<div class="bar"><div><h2 id="aT">Activity</h2><p class="lede" style="margin:0" id="aS"></p></div>
-<label class="note">Open activity <select id="pick" aria-label="Choose activity"></select></label></div>
+<section class="slide" id="activity" data-t="Activity"><div class="wrap">
+<p class="kick"></p>
+<div class="bar"><div><h2 id="aT">Activity</h2><p class="note" style="margin:0;font-size:15px" id="aS"></p></div>
+<select id="pick" aria-label="Choose activity"></select></div>
 <div class="dt" id="aD"></div>
-<div class="fig" style="min-height:300px"><svg id="spl" role="img" aria-label="Lap splits"></svg></div>
-<p class="note" id="aN"></p>
+<div class="fig" style="min-height:min(40vh,340px)"><svg id="spl" role="img" aria-label="Lap splits"></svg></div>
+<p class="note" id="aN" style="margin-top:12px"></p>
 </div></section>
 
-<section class="band" id="form"><div class="wrap">
-<h2>Running form, run by run</h2>
-<p class="lede" id="formS"></p>
+<section class="slide" id="form" data-t="Form"><div class="wrap">
+<p class="kick"></p>
+<h2>Running form</h2>
+<div class="dt" id="formF"></div>
 <div class="scroll"><table id="formT"></table></div>
-<p class="note">Cadence is steps per minute, both feet. Drift compares heart rate to pace between the first and second half: under 5% means the aerobic effort held, and it only means something on steady runs. Training Effect is Garmin's 0 to 5 score.</p>
 </div></section>
 
-<section class="band alt" id="recovery"><div class="wrap">
+<section class="slide blue" id="recovery" data-t="Recovery"><div class="wrap">
+<p class="kick"></p>
+<h2>Sleep &amp; recovery</h2>
 <div class="two">
-<div><h2>Recovery and fitness</h2><p class="lede" id="recS"></p><div class="dt" id="fit"></div>
-<p class="note">Garmin estimates, useful for deciding how hard to train, not medical measurements. The 204 bpm maximum came from the 2 Nov evening ride and is probably an optical sensor spike, so it's left out of any zones here.</p></div>
-<div class="scroll"><table id="wT"></table></div>
+<div><p class="sub" id="recS" style="margin-top:0"></p><div class="dt" id="fit"></div></div>
+<div class="scroll"><table id="wT" style="background:var(--bg)"></table></div>
 </div>
 </div></section>
 
-<section class="band" id="log"><div class="wrap">
-<div class="bar"><h2 style="margin:0">All activities</h2>
+<section class="slide" id="log" data-t="Log"><div class="wrap">
+<p class="kick"></p>
+<div class="bar"><h2>Every session</h2>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><div class="seg" role="group" aria-label="Sport" id="sp"><button data-s="all" aria-pressed="true">All</button><button data-s="run" aria-pressed="false">Runs</button><button data-s="ride" aria-pressed="false">Rides</button></div>
-<input type="search" id="q" placeholder="Search name or date" aria-label="Search activities"></div></div>
+<input type="search" id="q" placeholder="Search" aria-label="Search activities"></div></div>
 <div class="scroll"><table id="logT"></table></div>
-<p style="margin-top:12px"><button class="btn ghost" id="more" hidden>Show more</button></p>
+<p style="margin-top:14px"><button class="btn ghost" id="more" hidden>Show more</button></p>
 </div></section>
 
-<section class="band alt" id="import"><div class="wrap two">
-<div><h2 id="impH">Add every year since your first Garmin</h2>
-<p id="impP">When your account was linked, Garmin only shared the 30 days before it plus every activity since, so this page starts on 25 Oct 2026. Your full history is in your Garmin data export.</p>
-<ol><li>Request it at <a href="https://www.garmin.com/en-US/account/datamanagement/exportdata/">Garmin account, Export your data</a>. Garmin emails a download link, usually within a day or two.</li>
-<li>Drop the downloaded .zip here. Only the activity summaries are read, in this browser. Nothing is uploaded anywhere.</li>
-<li>A large zip can be slow. To go faster, unzip it and drop the file whose name ends in <code>summarizedActivities.json</code> (inside DI_CONNECT, DI-Connect-Fitness). The Activities.csv from Garmin Connect's activity list also works.</li></ol></div>
-<div><div class="drop" id="drop"><b>Drop a Garmin export (.zip, .json or .csv)</b><span class="note">or</span>
-<label class="btn" for="file" style="display:inline-flex;align-items:center">Choose file<input type="file" id="file" accept=".zip,.json,.csv" multiple hidden></label>
-<span class="note" id="ist" role="status">No history imported yet.</span>
-<button class="btn ghost" id="clr" hidden>Remove imported history</button></div></div>
+<section class="slide tint" id="import" data-t="Import"><div class="wrap two">
+<div><p class="kick"></p>
+<h2 id="impH">Add history</h2>
+<p class="sub" id="impP">Drop a Garmin export to add runs and rides from before 25 Oct 2026. It stays in this browser.</p>
+<p><a class="arrow" href="https://www.garmin.com/en-US/account/datamanagement/exportdata/">Request your Garmin export →</a></p></div>
+<div class="drop" id="drop"><b>Drop a .zip, .json or .csv</b>
+<label class="btn" for="file">Choose file<input type="file" id="file" accept=".zip,.json,.csv" multiple hidden></label>
+<span class="note" id="ist" role="status">Nothing imported yet</span>
+<button class="btn ghost" id="clr" hidden>Remove imported</button></div>
 </div></section>
 </main>
-<footer class="band"><div class="wrap note" id="foot">Data from your Garmin Forerunner 965 via Garmin Connect, synced 10 Dec 2026. Times are Taipei time (UTC+8). Imported history is kept in this browser only.</div></footer>
+<nav class="pager" aria-label="Slide controls"><button id="prev" aria-label="Previous slide">←</button><span id="pgc">01 / 12</span><button id="next" aria-label="Next slide">→</button></nav>
 
 <script>
 {
@@ -320,18 +338,17 @@ function overview(){
   const A=inRange(),r=A.filter(a=>a.t==='run'),b=A.filter(a=>a.t==='ride');
   const sum=(x,k)=>x.reduce((t,a)=>t+(a[k]||0),0);
   const rk=sum(r,'km'),bk=sum(b,'km'),h=sum(A,'s')/3600,up=sum(A,'up');
-  const wk=Date.now()-7*864e5,w=(x)=>sum(x.filter(a=>a.dt>=wk),'km');
-  if(!A.length){$('#ttl').textContent='No activities in this range';$('#sub').textContent='Pick a longer range.';$('#figs').innerHTML='';return draw.cum()}
-  $('#ttl').textContent=fN(rk+bk)+' km run and ridden since '+fd(A[0].dt,A[0].dt.getFullYear()!==new Date().getFullYear());
-  $('#sub').textContent=r.length+' runs and '+b.length+' rides, '+Math.round(h)+' hours on the move and '+fN(up)+' m climbed. The climbing came mostly on the bike: '+fN(sum(b,'up'))+' m.';
-  $('#figs').innerHTML=[['r',f1(rk)+' km','Running · '+f1(w(r))+' km this week'],['b',f1(bk)+' km','Riding · '+f1(w(b))+' km this week'],['',hms(sum(A,'s')).replace(/:\d\d$/,'')+' h','Time moving'],['',fN(up)+' m','Climbing'],['',VO2[0],'VO2 max, Garmin'+(VO2[1]?', '+VO2[1]:'')]].map(f=>`<div class="fg ${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');
+  if(!A.length){$('#tot').textContent='0';$('#sub').textContent='Nothing in this range';$('#figs').innerHTML='';return draw.cum()}
+  $('#tot').textContent=fN(rk+bk);
+  $('#sub').textContent=`Since ${fd(A[0].dt,A[0].dt.getFullYear()!==new Date().getFullYear())} · ${r.length} runs · ${b.length} rides · ${Math.round(h)} h · ${fN(up)} m up`;
+  $('#figs').innerHTML=[['r',f1(rk),'km run'],['b',f1(bk),'km ridden'],['',VO2[0],'VO2 max']].map(f=>`<div class="fg ${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');
   draw.cum();
 }
 
 const draw={};
 draw.cum=()=>{const s=$('#cum'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const A=inRange();
   if(!A.length){s.innerHTML='';return}
-  const m={l:6,r:W<520?64:96,t:28,b:96},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const m={l:6,r:W<520?64:96,t:28,b:72},iw=W-m.l-m.r,ih=H-m.t-m.b;
   const t0=+A[0].dt-864e5,t1=Math.max(Date.now(),+A[A.length-1].dt),X=t=>m.l+(t-t0)/(t1-t0)*iw;
   let rc=0,tc=0;const pts=[[t0,0,0]];A.forEach(a=>{if(a.t==='run')rc+=a.km;tc+=a.km;pts.push([+a.dt,rc,tc])});pts.push([t1,rc,tc]);
   const Y=v=>m.t+ih-v/(tc||1)*ih;
@@ -349,8 +366,7 @@ draw.cum=()=>{const s=$('#cum'),W=s.clientWidth,H=s.clientHeight;if(!W)return;co
   s.innerHTML=g+`<g class="grow"><path d="${totP}" fill="var(--ride)"/><path d="${runP}" fill="var(--run)"/></g>`+
   `<text x="${ex}" y="${Y(tc)+6}" class="big" style="fill:var(--ink)">${fN(tc)} km</text>`+
   (tc-rc>tc*.08?`<text x="${ex}" y="${(Y(tc)+Y(rc))/2+22}" style="fill:var(--ride)">Ride ${fN(tc-rc)}</text>`:'')+
-  (rc>tc*.08?`<text x="${ex}" y="${(Y(rc)+Y(0))/2+5}" style="fill:var(--run)">Run ${fN(rc)}</text>`:'')+
-  `<text x="${m.l}" y="${ly2+30}">Each outing below the line, sized by distance: runs on top, rides underneath</text>`+dots;
+  (rc>tc*.08?`<text x="${ex}" y="${(Y(rc)+Y(0))/2+5}" style="fill:var(--run)">Run ${fN(rc)}</text>`:'')+dots;
 };
 
 function bestEffort(L,N){let best=Infinity;for(let i=0;i<L.length;i++){let t=0,d=0;for(let j=i;j<L.length;j++){const[s,k]=L[j];if(k<=0)continue;if(d+k>=N-1e-6){t+=(N-d)/k*s;best=Math.min(best,t);break}t+=s;d+=k}}return best}
@@ -381,7 +397,7 @@ draw.vol=()=>{const s=$('#vol'),W=s.clientWidth,H=s.clientHeight;if(!W)return;co
   const unit=vm==='km'?' km':vm==='h'?' h':' m';
   $('#volT').textContent=(monthly?'Monthly':'Weekly')+' '+(vm==='km'?'distance':vm==='h'?'time':'climbing');
   const top=bk.reduce((p,x)=>x.run+x.ride>p.run+p.ride?x:p,bk[0]);
-  $('#volS').textContent='Biggest '+(monthly?'month':'week')+': '+(monthly?MO[top.d.getMonth()]+' '+top.d.getFullYear():'week of '+fd(top.d))+', '+f1(top.run+top.ride)+unit+' ('+f1(top.run)+' running, '+f1(top.ride)+' riding).';
+  $('#volS').textContent='Peak '+(monthly?MO[top.d.getMonth()]+' '+top.d.getFullYear():'week of '+fd(top.d))+' · '+f1(top.run+top.ride)+unit;
   const m={l:44,r:8,t:24,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,mx=Math.max(1e-6,...bk.map(x=>Math.max(x.run,x.ride)));
   const bw=iw/bk.length,Y=v=>m.t+ih-v/mx*ih;let g='';
   [.5,1].forEach(f=>{const y=Y(mx*f);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y+5}" text-anchor="end">${f1(mx*f)}</text>`});
@@ -400,11 +416,11 @@ function openAct(id,scroll){const a=ALL.find(x=>x.id===id)||ALL.filter(x=>x.t===
   if(!run&&a.pw)F.push([a.pw+' W','Average power'+(a.np?' (NP '+a.np+')':'')]);if(!run&&a.te!=null)F.push([a.te.toFixed(1)+' / '+nz(a.an,v=>v.toFixed(1)),'Training Effect aer. / anaer.']);
   if(a.ev==='race')F.push(['Race','Event type']);
   $('#aD').innerHTML=F.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
-  $('#aN').textContent=a.L?(run?'Bar height is speed, so taller is faster; the pace is printed on each wide bar. The dotted line is heart rate.':'Each bar is a 5 km split; taller is faster. Climbing per split is printed under the bar; the dotted line is heart rate.'):(a.lp===1?'Loading lap splits from Garmin…':a.lp===2?'Garmin has no lap splits for this activity.':'No lap splits for imported activities: only Garmin\u2019s summary comes with the export.');
+  $('#aN').textContent=a.L?(run?'Taller is faster · dotted line is heart rate':'5 km splits · taller is faster · dotted line is heart rate'):(a.lp===1?'Loading splits…':a.lp===2?'No splits from Garmin for this one':'No splits for imported activities');
   loadLaps(a);
   draw.spl();document.querySelectorAll('#logT tr').forEach(tr=>tr.classList.toggle('sel',tr.dataset.id===a.id));
-  if(scroll)$('#activity').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-function loadLaps(a){if(a.L||a.lp||!LIVE||!/^\d+$/.test(a.id))return;a.lp=1;$('#aN').textContent='Loading lap splits from Garmin…';
+  if(scroll)show('activity')}
+function loadLaps(a){if(a.L||a.lp||!LIVE||!/^\d+$/.test(a.id))return;a.lp=1;$('#aN').textContent='Loading splits…';
   fetch('/api/laps?id='+a.id).then(r=>r.json()).then(j=>{if(j.ok&&j.laps&&j.laps.length){a.L=a.t==='ride'?j.laps.map(l=>[l[0],l[1],l[2],null,l[4]]):j.laps;a.lp=0}else a.lp=2}).catch(()=>{a.lp=2}).then(()=>{if(cur===a)openAct(a.id)})}
 draw.spl=()=>{const s=$('#spl'),W=s.clientWidth,H=s.clientHeight,a=cur;if(!W||!a)return;if(!a.L){s.innerHTML=`<text x="0" y="30">${a.lp===1?'Loading splits…':'No splits for this activity'}</text>`;return}
   const L=a.L.filter(l=>l[1]>=.05),run=a.t==='run',tot=L.reduce((t,l)=>t+l[1],0),m={l:8,r:40,t:30,b:40},iw=W-m.l-m.r,ih=H-m.t-m.b;
@@ -422,17 +438,17 @@ draw.spl=()=>{const s=$('#spl'),W=s.clientWidth,H=s.clientHeight,a=cur;if(!W||!a
 
 function form(){const r=ALL.filter(a=>a.t==='run'&&a.cad&&a.gct).slice().reverse();
   const flat=r.filter(a=>!tag(a));const avg=k=>{const x=flat.filter(a=>a[k]!=null);return x.reduce((t,a)=>t+a[k],0)/(x.length||1)};const ls=flat.filter(a=>a.st).reduce((p,a)=>!p||a.st>p.st?a:p,null);
-  $('#formS').textContent=flat.length?`On road runs you average ${Math.round(avg('cad'))} spm, ${Math.round(avg('gct'))} ms of ground contact and ${avg('st').toFixed(2)} m per step. Your step lengthens when you run fast${ls?`: your longest average step was ${ls.st.toFixed(2)} m, on ${fd(ls.dt,1)}`:''}.`:'';
+  $('#formF').innerHTML=flat.length?[[Math.round(avg('cad'))+' spm','Cadence'],[Math.round(avg('gct'))+' ms','Ground contact'],[avg('st').toFixed(2)+' m','Step length'],[ls?ls.st.toFixed(2)+' m':'–','Longest average step']].map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join(''):'';
   $('#formT').innerHTML=`<thead><tr><th>Date</th><th class="n">km</th><th class="n">Pace</th><th class="n">HR</th><th class="n">Cadence</th><th class="n">Power</th><th class="n">Contact</th><th class="n">Bounce</th><th class="n">Step</th><th class="n">Effect</th><th class="n">Drift</th></tr></thead><tbody>`+
   r.map(a=>`<tr data-id="${esc(a.id)}"><td><button data-id="${esc(a.id)}">${esc(fd(a.dt))}</button>${tag(a)?' <span class="chip x">trail</span>':''}</td><td class="n">${a.km.toFixed(1)}</td><td class="n">${hms(a.s/a.km)}</td><td class="n">${a.hr}</td><td class="n">${a.cad}</td><td class="n">${nz(a.pw,v=>v+' W')}</td><td class="n">${nz(a.gct,v=>v+' ms')}</td><td class="n">${nz(a.vo,v=>v+' cm')}</td><td class="n">${nz(a.st,v=>v.toFixed(2)+' m')}</td><td class="n">${nz(a.te,v=>v.toFixed(1))}</td><td class="n">${nz(a.dec,v=>v.toFixed(1)+'%')}</td></tr>`).join('')+'</tbody>'}
 
 function wellness(){const W=WL,sl=W.filter(w=>w[1]),rh=W.filter(w=>w[6]),hm=m=>hms(m*60).replace(/:\d\d$/,'');
   const av=(i,a)=>{a=a.filter(w=>w[i]!=null);return a.length?a.reduce((t,w)=>t+w[i],0)/a.length:null};
   const days=W.length?Math.round((pd(W[0][0])-pd(W[W.length-1][0]))/864e5)+1:0,sAvg=av(1,sl);
-  $('#recS').textContent=!sl.length?'No sleep was recorded in this period. Wearing the watch to bed would make the sleep and HRV trends reliable.':`Over the last ${days} days you slept ${hm(sAvg)} h a night on average${sAvg<420?', under the 7 to 9 hours most endurance athletes aim for':''}. ${sl.length} of ${days} nights were recorded${sl.length<days*.7?': wearing the watch to bed more often would make the sleep and HRV trends reliable.':'.'}`;
+  $('#recS').textContent=!sl.length?'No sleep recorded yet':`${hm(sAvg)} h sleep a night · ${sl.length} of ${days} nights worn`;
   const now=Date.now(),ld=d=>ALL.filter(a=>a.dt>=now-d*864e5).reduce((t,a)=>t+a.s,0),ratio=ld(42)?ld(7)/(ld(42)/6):null,f=(v,u='')=>v==null?'–':Math.round(v)+u;
   $('#fit').innerHTML=[[VO2[0],'VO2 max'+(VO2[1]?', '+VO2[1]:'')],[rh.length?rh[0][6]+' bpm':'–','Resting HR'+(rh.length?', '+fd(pd(rh[0][0])):'')],[f(av(5,W),' ms'),'Overnight HRV, avg'],[ratio==null?'–':ratio.toFixed(1),'Load ratio, 7 d vs 42 d'],[f(av(4,W)),'Sleep score, avg'],[f(av(6,rh),' bpm'),'Resting HR, avg']].map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
-  $('#wT').innerHTML=`<thead><tr><th>Day</th><th>Sleep</th><th class="n">Score</th><th class="n">HRV</th><th class="n">RHR</th><th class="n">Battery</th><th class="n">Steps</th></tr></thead><tbody>`+W.slice(0,42).map(w=>{const dt=pd(w[0]);
+  $('#wT').innerHTML=`<thead><tr><th>Day</th><th>Sleep</th><th class="n">Score</th><th class="n">HRV</th><th class="n">RHR</th><th class="n">Battery</th><th class="n">Steps</th></tr></thead><tbody>`+W.slice(0,14).map(w=>{const dt=pd(w[0]);
   const bar=w[1]?`<div class="sl" title="Deep ${hm(w[2]||0)}, REM ${hm(w[3]||0)}" style="width:${Math.min(100,Math.round(w[1]/540*100))}%"><i style="width:${(w[2]||0)/w[1]*100}%;background:var(--ride)"></i><i style="width:${(w[3]||0)/w[1]*100}%;background:color-mix(in srgb,var(--ride) 55%,var(--bg))"></i><i style="flex:1;background:color-mix(in srgb,var(--ride) 22%,var(--bg))"></i></div><span class="note">${hm(w[1])} h</span>`:'<span class="note">not worn</span>';
   return`<tr><td style="white-space:nowrap">${fd(dt)}</td><td style="min-width:120px">${bar}</td><td class="n">${w[4]??'–'}</td><td class="n">${w[5]?w[5]+' ms':'–'}</td><td class="n">${w[6]??'–'}</td><td class="n">${w[8]==null&&w[9]==null?'–':'+'+(w[8]??0)+' / −'+(w[9]??0)}</td><td class="n">${nz(w[10],fN)}</td></tr>`}).join('')+'</tbody>';}
 
@@ -446,19 +462,19 @@ function log(){const q=$('#q').value.trim().toLowerCase();let A=ALL.slice().reve
 let pgS='run',pgR=0,PG=null;
 const flat=a=>!tag(a)&&a.km>=2;
 const PM={run:[
- {k:'pace',n:'Pace',f:a=>{const v=a.s/a.km;return flat(a)&&v>=150&&v<=600?v:null},fmt:v=>hms(v)+'/km',tk:v=>hms(v),inv:1,b:-1,eps:2,steps:[5,10,15,20,30,60,120,300],d:x=>Math.round(Math.abs(x))+' s/km '+(x<0?'faster':'slower'),hint:'Higher on the chart is faster.'},
- {k:'eff',n:'Distance per heartbeat',f:a=>flat(a)&&a.hr>=90?a.km*1000/(a.s/60)/a.hr:null,fmt:v=>v.toFixed(2)+' m',tk:v=>v.toFixed(2),b:1,rel:1,eps:1,d:(x,f)=>Math.round(Math.abs(x/f*100))+'% '+(x>0?'further':'shorter')+' per beat',hint:'Metres covered per heartbeat. It climbs as aerobic fitness grows.'},
- {k:'hr',n:'Average heart rate',f:a=>flat(a)&&a.hr>=90?a.hr:null,fmt:v=>Math.round(v)+' bpm',tk:v=>Math.round(v),b:0,eps:1,d:x=>Math.round(Math.abs(x))+' bpm '+(x>0?'higher':'lower'),hint:'Read it with pace: lower at the same pace means fitter.'},
- {k:'cad',n:'Cadence',f:a=>flat(a)&&a.cad>=120?a.cad:null,fmt:v=>Math.round(v)+' spm',tk:v=>Math.round(v),b:1,eps:1,d:x=>Math.round(Math.abs(x))+' spm '+(x>0?'quicker':'slower'),hint:'Steps per minute. Around 170+ usually means less overstriding.'},
- {k:'st',n:'Step length',f:a=>flat(a)&&a.st>=.5?a.st:null,fmt:v=>v.toFixed(2)+' m',tk:v=>v.toFixed(2),b:0,eps:.01,d:x=>Math.round(Math.abs(x)*100)+' cm '+(x>0?'longer':'shorter'),hint:'Average step over the whole run.'},
- {k:'km',n:'Distance per run',f:a=>a.km>=1?a.km:null,fmt:v=>v.toFixed(1)+' km',tk:v=>Math.round(v)===v?v:v.toFixed(1),b:1,eps:.3,d:x=>Math.abs(x).toFixed(1)+' km '+(x>0?'longer':'shorter'),hint:'Longer runs build the endurance a half marathon needs.'}],
+ {k:'pace',n:'Pace',f:a=>{const v=a.s/a.km;return flat(a)&&v>=150&&v<=600?v:null},fmt:v=>hms(v)+'/km',tk:v=>hms(v),inv:1,b:-1,eps:2,steps:[5,10,15,20,30,60,120,300],d:x=>Math.round(Math.abs(x))+' s/km '+(x<0?'faster':'slower'),hint:'Up is faster'},
+ {k:'eff',n:'Distance per heartbeat',f:a=>flat(a)&&a.hr>=90?a.km*1000/(a.s/60)/a.hr:null,fmt:v=>v.toFixed(2)+' m',tk:v=>v.toFixed(2),b:1,rel:1,eps:1,d:(x,f)=>Math.round(Math.abs(x/f*100))+'% '+(x>0?'further':'shorter')+' per beat',hint:'Rises with aerobic fitness'},
+ {k:'hr',n:'Average heart rate',f:a=>flat(a)&&a.hr>=90?a.hr:null,fmt:v=>Math.round(v)+' bpm',tk:v=>Math.round(v),b:0,eps:1,d:x=>Math.round(Math.abs(x))+' bpm '+(x>0?'higher':'lower'),hint:'Lower at the same pace is fitter'},
+ {k:'cad',n:'Cadence',f:a=>flat(a)&&a.cad>=120?a.cad:null,fmt:v=>Math.round(v)+' spm',tk:v=>Math.round(v),b:1,eps:1,d:x=>Math.round(Math.abs(x))+' spm '+(x>0?'quicker':'slower'),hint:'170+ is the aim'},
+ {k:'st',n:'Step length',f:a=>flat(a)&&a.st>=.5?a.st:null,fmt:v=>v.toFixed(2)+' m',tk:v=>v.toFixed(2),b:0,eps:.01,d:x=>Math.round(Math.abs(x)*100)+' cm '+(x>0?'longer':'shorter'),hint:'Whole-run average'},
+ {k:'km',n:'Distance per run',f:a=>a.km>=1?a.km:null,fmt:v=>v.toFixed(1)+' km',tk:v=>Math.round(v)===v?v:v.toFixed(1),b:1,eps:.3,d:x=>Math.abs(x).toFixed(1)+' km '+(x>0?'longer':'shorter'),hint:'Builds endurance'}],
 ride:[
- {k:'spd',n:'Average speed',f:a=>{const v=a.km/a.s*3600;return a.km>=5&&v>=8&&v<=60?v:null},fmt:v=>v.toFixed(1)+' km/h',tk:v=>Math.round(v),b:1,eps:.2,d:x=>Math.abs(x).toFixed(1)+' km/h '+(x>0?'faster':'slower'),hint:'Hilly rides sit lower, so compare like with like.'},
- {k:'eff',n:'Distance per heartbeat',f:a=>a.km>=5&&a.hr>=80?a.km*1000/(a.s/60)/a.hr:null,fmt:v=>v.toFixed(2)+' m',tk:v=>v.toFixed(1),b:1,rel:1,eps:1,d:(x,f)=>Math.round(Math.abs(x/f*100))+'% '+(x>0?'further':'shorter')+' per beat',hint:'Metres per heartbeat. Rising on similar routes means fitter.'},
- {k:'hr',n:'Average heart rate',f:a=>a.km>=5&&a.hr>=80?a.hr:null,fmt:v=>Math.round(v)+' bpm',tk:v=>Math.round(v),b:0,eps:1,d:x=>Math.round(Math.abs(x))+' bpm '+(x>0?'higher':'lower'),hint:'Read it with speed: lower at the same speed means fitter.'},
- {k:'vam',n:'Climbing per hour',f:a=>a.km>=5&&a.s>0?(a.up||0)/(a.s/3600):null,fmt:v=>fN(v)+' m/h',tk:v=>fN(v),b:0,eps:10,d:x=>fN(Math.abs(x))+' m/h '+(x>0?'more':'less'),hint:'Metres climbed per hour of riding: higher on hillier routes.'},
- {k:'km',n:'Distance per ride',f:a=>a.km>=1?a.km:null,fmt:v=>v.toFixed(1)+' km',tk:v=>fN(v),b:1,eps:.5,d:x=>Math.abs(x).toFixed(1)+' km '+(x>0?'longer':'shorter'),hint:'Your endurance base on the bike.'},
- {k:'pw',n:'Average power',f:a=>a.pw>0?a.pw:null,fmt:v=>Math.round(v)+' W',tk:v=>Math.round(v),b:1,eps:3,d:x=>Math.round(Math.abs(x))+' W '+(x>0?'more':'less'),hint:'Where a power meter recorded it.'}]};
+ {k:'spd',n:'Average speed',f:a=>{const v=a.km/a.s*3600;return a.km>=5&&v>=8&&v<=60?v:null},fmt:v=>v.toFixed(1)+' km/h',tk:v=>Math.round(v),b:1,eps:.2,d:x=>Math.abs(x).toFixed(1)+' km/h '+(x>0?'faster':'slower'),hint:'Hilly rides sit lower'},
+ {k:'eff',n:'Distance per heartbeat',f:a=>a.km>=5&&a.hr>=80?a.km*1000/(a.s/60)/a.hr:null,fmt:v=>v.toFixed(2)+' m',tk:v=>v.toFixed(1),b:1,rel:1,eps:1,d:(x,f)=>Math.round(Math.abs(x/f*100))+'% '+(x>0?'further':'shorter')+' per beat',hint:'Rises with aerobic fitness'},
+ {k:'hr',n:'Average heart rate',f:a=>a.km>=5&&a.hr>=80?a.hr:null,fmt:v=>Math.round(v)+' bpm',tk:v=>Math.round(v),b:0,eps:1,d:x=>Math.round(Math.abs(x))+' bpm '+(x>0?'higher':'lower'),hint:'Lower at the same speed is fitter'},
+ {k:'vam',n:'Climbing per hour',f:a=>a.km>=5&&a.s>0?(a.up||0)/(a.s/3600):null,fmt:v=>fN(v)+' m/h',tk:v=>fN(v),b:0,eps:10,d:x=>fN(Math.abs(x))+' m/h '+(x>0?'more':'less'),hint:'Higher on hilly routes'},
+ {k:'km',n:'Distance per ride',f:a=>a.km>=1?a.km:null,fmt:v=>v.toFixed(1)+' km',tk:v=>fN(v),b:1,eps:.5,d:x=>Math.abs(x).toFixed(1)+' km '+(x>0?'longer':'shorter'),hint:'Endurance base'},
+ {k:'pw',n:'Average power',f:a=>a.pw>0?a.pw:null,fmt:v=>Math.round(v)+' W',tk:v=>Math.round(v),b:1,eps:3,d:x=>Math.round(Math.abs(x))+' W '+(x>0?'more':'less'),hint:'Rides with a power meter'}]};
 const mean=x=>x.reduce((t,p)=>t+p.v,0)/x.length;
 function progress(){const host=$('#pg');if(!host)return;const now=Date.now(),t0=pgR?now-pgR*864e5:null,run=pgS==='run',noun=run?'run':'ride';
   const A=ALL.filter(a=>a.t===pgS&&(!t0||+a.dt>=t0));
@@ -470,12 +486,11 @@ function progress(){const host=$('#pg');if(!host)return;const now=Date.now(),t0=
     const end=pts.filter(p=>p.c>=2).pop()||pts[pts.length-1],c={m,pts,now:end.m,delta:null};
     if(pts.length>=4&&tZ-tA>=14*864e5&&fw.length){const f=mean(fw);c.delta=[c.now-f,f,new Date(tA+dW/2)]}
     PG.cards.push(c)});
-  $('#pgS').textContent=A.length?`Each dot is one ${noun} and the line is your rolling ${WN} average, so one great or bad day doesn't hide the direction you're heading. Hover for details; tap a dot to open that ${noun}.`:`No ${noun}s in this range yet.`;
-  $('#pgN').textContent=run?'Pace, heart rate and form use road runs of 2 km or more. Trail runs and hikes are left out because hills slow every number down. The big figure is where your rolling average stands now (the end of the line); the change compares it with your average over the first weeks of the range.':'Rides of 5 km or more. The big figure is where your rolling average stands now (the end of the line); the change compares it with your average over the first weeks of the range. Speed and heart rate depend a lot on the route, so hilly and flat rides sit apart.';
-  host.innerHTML=PG.cards.length?PG.cards.map(c=>{const m=c.m;let dl='<span>Not enough sessions yet to show a change.</span>';
+  $('#pgS').textContent=A.length?`Dots are ${noun}s · line is the ${WN} average`:`No ${noun}s in this range`;
+  host.innerHTML=PG.cards.length?PG.cards.map(c=>{const m=c.m;let dl='<span>No trend yet</span>';
     if(c.delta){const[x,f,when]=c.delta,small=m.rel?Math.abs(x/f*100)<m.eps:Math.abs(x)<m.eps,dir=Math.sign(x)*(m.inv?-1:1),cls=small||!m.b?'nt':Math.sign(x)*m.b>0?'gd':'bd';
       dl=small?`<b class="nt">About the same</b> as ${MO[when.getMonth()]} ${when.getFullYear()}`:`<b class="${cls}">${dir>0?'▲':'▼'} ${esc(m.d(x,f))}</b> than ${MO[when.getMonth()]} ${when.getFullYear()}`}
-    return`<div class="pc"><div class="pch"><h3>${esc(m.n)}</h3><span class="pcv">${esc(m.fmt(c.now))}</span></div><p class="pcd">${dl}</p><svg id="pgc-${m.k}" role="img" aria-label="${esc(m.n+' per '+noun+' over time')}"></svg><p class="hint">${esc(m.hint)}</p></div>`}).join(''):`<p class="note">Not enough ${noun}s in this range to chart. Pick a longer range.</p>`;
+    return`<div class="pc"><div class="pch"><h3>${esc(m.n)}</h3><span class="pcv">${esc(m.fmt(c.now))}</span></div><p class="pcd">${dl}</p><svg id="pgc-${m.k}" role="img" aria-label="${esc(m.n+' per '+noun+' over time')}"></svg><p class="hint">${esc(m.hint)}</p></div>`}).join(''):`<p class="note">Not enough ${noun}s here. Try a longer range.</p>`;
   // monthly table
   const mo=new Map();A.forEach(a=>{const k=a.d.slice(0,7);if(!mo.has(k))mo.set(k,[]);mo.get(k).push(a)});
   const cols=PG.cards.map(c=>c.m),keys=[...mo.keys()].sort().reverse();
@@ -514,7 +529,7 @@ $('#pg').addEventListener('click',ev=>{const s=ev.target.closest('svg');if(!s||!
 
 function picker(){$('#pick').innerHTML=ALL.slice().reverse().map(a=>`<option value="${esc(a.id)}">${esc(fd(a.dt,1)+' · '+(a.t==='run'?'Run':'Ride')+' · '+a.km.toFixed(1)+' km')}</option>`).join('')}
 function all(){build();overview();records();draw.vol();progress();form();wellness();log();picker();openAct(cur?cur.id:null);
-  $('#ist').textContent=IMP.length?IMP.length+' activities from your Garmin export are included, back to '+fd(pd(IMP.reduce((p,a)=>a.d<p?a.d:p,IMP[0].d)),1)+'.':'No history imported yet.';$('#clr').hidden=!IMP.length}
+  $('#ist').textContent=IMP.length?IMP.length+' imported, back to '+fd(pd(IMP.reduce((p,a)=>a.d<p?a.d:p,IMP[0].d)),1):'Nothing imported yet';$('#clr').hidden=!IMP.length}
 
 // import
 const mapType=t=>{t=String(t||'').toLowerCase();return/run|trail|treadmill|track/.test(t)?'run':/cycl|bik|ride|gravel|velo/.test(t)?'ride':null};
@@ -540,7 +555,7 @@ async function take(files){const st=$('#ist');let got=[];
   if(!got.length)throw new Error('no runs or rides were found in it');
   const m=new Map(IMP.map(a=>[a.t+a.d,a]));got.forEach(a=>m.set(a.t+a.d,a));IMP=[...m.values()];
   try{localStorage.setItem('rrlog-import-v1',JSON.stringify(IMP))}catch(e){}
-  all();st.textContent=got.length+' runs and rides read. '+$('#ist').textContent}
+  all();st.textContent=got.length+' read · '+$('#ist').textContent}
   catch(e){st.textContent='Could not import: '+e.message+'.'}}
 $('#file').addEventListener('change',e=>{if(e.target.files.length)take([...e.target.files]);e.target.value=''});
 const dz=$('#drop');['dragenter','dragover'].forEach(k=>dz.addEventListener(k,e=>{e.preventDefault();dz.classList.add('on')}));['dragleave','drop'].forEach(k=>dz.addEventListener(k,e=>{e.preventDefault();dz.classList.remove('on')}));
@@ -557,28 +572,49 @@ $('#q').addEventListener('input',()=>{shown=40;log()});
 $('#more').addEventListener('click',()=>{shown+=60;log()});
 $('#pick').addEventListener('change',e=>openAct(e.target.value));
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)openAct(b.dataset.id,true)});
-{const r=new Date(2026,11,20),n=new Date(),d=Math.round((r-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5),e=$('#dleft');e.textContent=d>1?d+' days':d===1?'Tomorrow':d===0?'Race day':'Done'}
+{const r=new Date(2026,11,20),n=new Date(),d=Math.round((r-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);$('#dleft').textContent=d>0?d:d===0?'Today':'Done';$('#dlab').textContent=d>1?'days to go':d===1?'day to go':d===0?'race day':'race over'}
 all();
 const SAVED='saved copy from 10 Dec 2026';
-function syncMsg(cls,txt){const e=$('#sync');e.className='sync '+cls;e.querySelector('span').textContent=txt}
+function syncMsg(cls,s,l){const e=$('#sync');e.className='sync '+cls;e.title=l;e.querySelector('span').textContent=s}
 async function sync(){let r,j={};
   try{r=await fetch('/api/garmin',{headers:{Accept:'application/json'}});j=await r.json()}catch(e){r=r||{status:0}}
   if(!r.ok||!j.ok||!Array.isArray(j.activities)){
-    syncMsg('off',j.reason==='no-key'?'Showing the '+SAVED+'. Live Garmin sync is set up but still waiting for its API key.':j.reason==='key-rejected'?'Showing the '+SAVED+'. Garmin rejected the API key: it may have expired or been deleted, so create a new one.':j.reason==='upstream'?'Showing the '+SAVED+'. Garmin didn’t answer just now; reload in a few minutes.':'Showing the '+SAVED+'. Live Garmin sync runs on run-ride-log.vercel.app.');return}
+    syncMsg('off','Saved copy',j.reason==='no-key'?'Showing the '+SAVED+'. Live Garmin sync is set up but still waiting for its API key.':j.reason==='key-rejected'?'Showing the '+SAVED+'. Garmin rejected the API key: it may have expired or been deleted, so create a new one.':j.reason==='upstream'?'Showing the '+SAVED+'. Garmin didn’t answer just now; reload in a few minutes.':'Showing the '+SAVED+'. Live Garmin sync runs on run-ride-log.vercel.app.');return}
   LIVE=j.activities;if(Array.isArray(j.wellness)&&j.wellness.length)WL=j.wellness;
   const v=LIVE.filter(a=>a.t==='run'&&a.vo2).pop();if(v)VO2=[String(Math.round(v.vo2)),fd(pd(v.d))];
   all();
   const nr=LIVE.filter(a=>a.t==='run').length,nb=LIVE.length-nr,first=LIVE[0],at=new Date(j.fetched||Date.now());
   const tm=at.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  syncMsg('live','Live from Garmin Connect: '+fN(nr)+' runs and '+fN(nb)+' rides'+(first?' since '+fd(pd(first.d),1):'')+'. Updated '+tm+'; new sessions appear within a few minutes of your watch syncing.');
-  $('#recL').textContent='Every run and ride on your Garmin account. Best efforts use Garmin’s fastest splits, so a time can come from a stretch inside a longer run; races are marked. Tap one to open that activity.';
-  $('#impH').textContent='Add activities from before Garmin';$('#impP').textContent='Your full Garmin history now loads automatically. Use this only for activities that never reached Garmin Connect, such as runs logged in another app and exported as CSV.';
-  $('#foot').textContent='Live from Garmin Connect through your Personal API key, last fetched '+tm+'. Times are local to where each activity was recorded. Imported history is kept in this browser only.';}
+  syncMsg('live','Live','Live from Garmin Connect: '+fN(nr)+' runs and '+fN(nb)+' rides'+(first?' since '+fd(pd(first.d),1):'')+'. Updated '+tm+'; new sessions appear within a few minutes of your watch syncing.');
+  $('#impP').textContent='Your Garmin history now loads by itself. Use this for runs and rides from other apps, as CSV.';}
 sync();
 const roC=new ResizeObserver(()=>draw.cum());roC.observe($('#cum'));
 const roV=new ResizeObserver(()=>draw.vol());roV.observe($('#vol'));
 const roS=new ResizeObserver(()=>draw.spl());roS.observe($('#spl'));
 const roP=new ResizeObserver(()=>drawPg());roP.observe($('#pg'));
+const WEEK=[['2026-12-10','Easy 30–35 min at ≤145 bpm, or rest'],['2026-12-11','Rest, or a 45 min easy spin'],['2026-12-12','Rehearsal · 3 km easy, 7 km at 4:44, 2 km easy',1],['2026-12-13','Easy flat ride, 60–75 min'],['2026-12-14','Rest'],['2026-12-15','3 × 2 km at 4:40, 2 min jog between',1],['2026-12-16','Easy 35 min + 4 strides'],['2026-12-17','Easy 25 min with 3 × 1 km at 4:44'],['2026-12-18','Rest · carbs at every meal'],['2026-12-19','Shakeout 15–20 min · bib · bed by 21:30'],['2026-12-20','Race 07:00 · gels at 8 and 15 km',2]];
+function week(){const n=new Date(),td=n.getFullYear()+'-'+two(n.getMonth()+1)+'-'+two(n.getDate()),L=WEEK.filter(w=>w[0]>=td),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  $('#wk').innerHTML=L.length?L.map(w=>{const d=pd(w[0]),now=w[0]===td;return`<li class="${now?'now ':''}${w[2]===1?'key':w[2]===2?'race':''}"><b>${DN[d.getDay()]} ${d.getDate()}</b><span>${esc(w[1])}${now?'<em>Today</em>':''}</span></li>`}).join(''):'<li><b>Done</b><span>Race over. Rest up.</span></li>'}
+week();
+const SL=[...document.querySelectorAll('.slide')];let si=-1;
+$('#nav').innerHTML=SL.map(s=>`<a href="#${s.id}">${esc(s.dataset.t)}</a>`).join('');$('#nav').addEventListener('scroll',e=>e.target.classList.toggle('nsl',e.target.scrollLeft>2),{passive:true});
+SL.forEach((s,i)=>{const k=s.querySelector('.kick');if(k)k.innerHTML=`<b>${String(i+1).padStart(2,'0')}</b>${esc(s.dataset.t)}`});
+function go(i){i=Math.max(0,Math.min(SL.length-1,i));if(i===si)return;si=i;SL.forEach((s,k)=>{s.hidden=k!==i});
+  const links=[...document.querySelectorAll('#nav a')];links.forEach((a,k)=>{if(k===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const n=SL.length,p=x=>String(x).padStart(2,'0');$('#pgc').textContent=p(i+1)+' / '+p(n);$('#prev').disabled=i===0;$('#next').disabled=i===n-1;
+  pgHide();window.scrollTo(0,0);const a=links[i],nv=$('#nav');nv.scrollTo({left:a.offsetLeft-nv.offsetLeft-nv.clientWidth/2+a.clientWidth/2,behavior:'smooth'});
+  document.title=SL[i].dataset.t+' · Run and ride log'}
+function show(id){const i=SL.findIndex(s=>s.id===id);if(i<0)return;if(location.hash!=='#'+id)location.hash=id;else go(i)}
+addEventListener('hashchange',()=>{const i=SL.findIndex(s=>'#'+s.id===location.hash);if(i>=0)go(i)});
+$('#prev').addEventListener('click',()=>{if(si>0)show(SL[si-1].id)});
+$('#next').addEventListener('click',()=>{if(si<SL.length-1)show(SL[si+1].id)});
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.target.closest&&e.target.closest('input,select,textarea'))return;
+  if(e.key==='ArrowRight'&&si<SL.length-1){e.preventDefault();show(SL[si+1].id)}else if(e.key==='ArrowLeft'&&si>0){e.preventDefault();show(SL[si-1].id)}});
+let tch=null;
+document.addEventListener('touchstart',e=>{tch=e.touches.length===1&&!e.target.closest('.scroll,input,select,.pc svg,.nav')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!tch)return;const dx=e.changedTouches[0].clientX-tch[0],dy=e.changedTouches[0].clientY-tch[1];tch=null;
+  if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)){const j=si+(dx<0?1:-1);if(j>=0&&j<SL.length)show(SL[j].id)}},{passive:true});
+go(Math.max(0,SL.findIndex(s=>'#'+s.id===location.hash)));
 }
 </script>
 </body>
