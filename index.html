@@ -188,13 +188,13 @@ details.pgt table{background:var(--bg)}
 <p class="kick"></p>
 <h2>Taipei Half</h2>
 <div class="cd"><b id="dleft">7</b><span id="dlab">days to go</span></div>
-<div class="trio"><div><b>1:45:00</b><span>Race plan · 4:59/km</span></div><div><b>1:45–1:47</b><span>Predicted</span></div><div><b>1:47:06</b><span>Best half, Sep 2026</span></div></div>
+<div class="trio"><div><b>1:40:00</b><span>Target</span></div><div><b>4:44</b><span>Goal pace /km</span></div><div><b>1:47:06</b><span>Best half, Sep 2026</span></div></div>
 <ol class="splits">
-<li><small>0–5 km</small><b>5:05</b><span>Hold back · 25:25</span></li>
-<li><small>5–10 km</small><b>4:58</b><span>Settle · 50:15</span></li>
-<li><small>10–16 km</small><b>4:58</b><span>Work · 1:20:03</span></li>
-<li><small>16–21.1 km</small><b>4:52</b><span>Race · 1:45:00</span></li></ol>
-<p class="rfoot">Sun 20 Dec · 07:00 · Taipei City Hall · watch reads long, so aim for 4:55 · 1:40 needs 4:44/km: next season's goal</p>
+<li><small>0–5 km</small><b>4:47</b><span>Hold back · 23:55</span></li>
+<li><small>5–10 km</small><b>4:44</b><span>Settle · 47:35</span></li>
+<li><small>10–16 km</small><b>4:44</b><span>Work · 1:15:59</span></li>
+<li><small>16–21.1 km</small><b>4:43</b><span>Race · 1:40:00</span></li></ol>
+<p class="rfoot">Sun 20 Dec · 07:00 · Taipei City Hall · watch reads long, so aim for 4:41 · check 47:35 at 10 km</p>
 </div></section>
 
 <section class="slide tint" id="coach" data-t="Coach"><div class="wrap">
@@ -203,7 +203,7 @@ details.pgt table{background:var(--bg)}
 <div class="cols3">
 <div><h3 class="ok">✓ Working</h3><ul><li><b>1:47:06</b><span>Best half, 20 Sep · 14 min faster than Taipei 2025</span></li><li><b>59</b><span>VO2 max, up from 53 in Nov 2025</span></li><li><b>1.3%</b><span>HR drift over 16.7 km, 26 Nov</span></li></ul></div>
 <div><h3 class="lim">! Limiting</h3><ul><li><b>1 run</b><span>In all of October</span></li><li><b>149–160 bpm</b><span>Every road run since Nov · Sep easy runs were 135–137</span></li><li><b>5 h 58</b><span>Average sleep, last 30 days</span></li></ul></div>
-<div><h3>→ Fix</h3><ul><li><b>1:45</b><span>Race for a PB, not 1:40</span></li><li><b>≤ 145 bpm</b><span>Easy runs until race day</span></li><li><b>7–8 h</b><span>Sleep, every night this week</span></li></ul></div>
+<div><h3>→ Fix</h3><ul><li><b>47:35</b><span>Your 10 km split for 1:40 · behind it, ease to 4:55 and still PB</span></li><li><b>≤ 145 bpm</b><span>Easy runs until race day</span></li><li><b>7–8 h</b><span>Sleep, every night this week</span></li></ul></div>
 </div>
 <div class="zones" aria-label="Running heart-rate zones">
 <div style="border-color:#f3b9ab"><b>≤ 145</b><span>Easy · easy runs</span></div>
@@ -593,7 +593,7 @@ const roC=new ResizeObserver(()=>draw.cum());roC.observe($('#cum'));
 const roV=new ResizeObserver(()=>draw.vol());roV.observe($('#vol'));
 const roS=new ResizeObserver(()=>draw.spl());roS.observe($('#spl'));
 const roP=new ResizeObserver(()=>drawPg());roP.observe($('#pg'));
-const WEEK=[['2026-12-10','Easy 30–35 min at ≤145 bpm, or rest'],['2026-12-11','Rest, or a 45 min easy spin'],['2026-12-12','Rehearsal · 3 km easy, 7 km at race pace, 2 km easy',1],['2026-12-13','Easy flat ride, 60–75 min'],['2026-12-14','Rest'],['2026-12-15','3 × 2 km at 4:50, 2 min jog between',1],['2026-12-16','Easy 35 min + 4 strides'],['2026-12-17','Easy 25 min with 3 × 1 km at 4:58'],['2026-12-18','Rest · carbs at every meal'],['2026-12-19','Shakeout 15–20 min · bib · bed by 21:30'],['2026-12-20','Race 07:00 · gels at 8 and 15 km',2]];
+const WEEK=[['2026-12-10','Easy 30–35 min at ≤145 bpm, or rest'],['2026-12-11','Rest, or a 45 min easy spin'],['2026-12-12','Rehearsal · 3 km easy, 7 km at race pace, 2 km easy',1],['2026-12-13','Easy flat ride, 60–75 min'],['2026-12-14','Rest'],['2026-12-15','3 × 2 km at 4:40, 2 min jog between',1],['2026-12-16','Easy 35 min + 4 strides'],['2026-12-17','Easy 25 min with 3 × 1 km at 4:44'],['2026-12-18','Rest · carbs at every meal'],['2026-12-19','Shakeout 15–20 min · bib · bed by 21:30'],['2026-12-20','Race 07:00 · gels at 8 and 15 km',2]];
 function week(){const n=new Date(),td=n.getFullYear()+'-'+two(n.getMonth()+1)+'-'+two(n.getDate()),L=WEEK.filter(w=>w[0]>=td),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   $('#wk').innerHTML=L.length?L.map(w=>{const d=pd(w[0]),now=w[0]===td;return`<li class="${now?'now ':''}${w[2]===1?'key':w[2]===2?'race':''}"><b>${DN[d.getDay()]} ${d.getDate()}</b><span>${esc(w[1])}${now?'<em>Today</em>':''}</span></li>`}).join(''):'<li><b>Done</b><span>Race over. Rest up.</span></li>'}
 week();
