@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Run and ride log</title>
-<meta name="claude:search" content="A minimal running and cycling log built from Garmin watch data, laid out as slides: overview, Taipei Half race plan, coach's read, race week, personal bests, volume, progress charts, activity splits, running form, recovery, every session and history import.">
+<meta name="claude:search" content="A minimal running and cycling log built from Garmin watch data, laid out as slides: overview, Freeway Half race plan, coach's read, 11-week sub-90 plan, this week's sessions, personal bests, volume, progress charts, activity splits, running form, recovery, every session and history import.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -104,6 +104,18 @@ svg .big{font:800 22px "Barlow Condensed",sans-serif}
 .wk li.now b{color:var(--ink)}
 .wk li.race b,.wk li.race span{color:var(--run);font-weight:600}
 .wk em{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:2px 7px;border-radius:99px;margin-left:8px;vertical-align:2px}
+.wk li.past{opacity:.45}
+.pl{list-style:none;margin:0;padding:0}
+.pl li{display:grid;grid-template-columns:112px repeat(3,minmax(0,1fr));gap:6px 20px;padding:12px 12px;border-top:1px solid var(--rule);border-left:3px solid transparent;align-items:baseline}
+.pl li>b{font:700 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.pl li>b small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute);margin-top:5px}
+.pl li span{font-size:15px}
+.pl li span i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.pl li.now{border-left-color:var(--run);background:var(--runs)}
+.pl li.past{opacity:.45}
+.pl li.t span:last-child,.pl li.race span:last-child{font-weight:600}
+.pl li.race span:last-child{color:var(--run)}
+@media(max-width:600px){.pl li{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}.pl li>b{grid-column:1/-1}.pl li span{font-size:13px}}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
 .pills span{padding:6px 14px;border:1px solid var(--rule);border-radius:99px;font-size:14px}
 /* shared pieces */
@@ -186,38 +198,45 @@ details.pgt table{background:var(--bg)}
 
 <section class="slide dark" id="race" data-t="Race"><div class="wrap">
 <p class="kick"></p>
-<h2>Taipei Half</h2>
-<div class="cd"><b id="dleft">7</b><span id="dlab">days to go</span></div>
-<div class="trio"><div><b>1:40:00</b><span>Target</span></div><div><b>4:44</b><span>Goal pace /km</span></div><div><b>1:47:06</b><span>Best half, Sep 2026</span></div></div>
+<h2>Freeway Half</h2>
+<div class="cd"><b id="dleft">76</b><span id="dlab">days to go</span></div>
+<div class="trio"><div><b>1:30:00</b><span>Target</span></div><div><b>4:16</b><span>Goal pace /km</span></div><div><b>1:37:41</b><span>Best half, Taipei Dec 2026</span></div></div>
 <ol class="splits">
-<li><small>0–5 km</small><b>4:47</b><span>Hold back · 23:55</span></li>
-<li><small>5–10 km</small><b>4:44</b><span>Settle · 47:35</span></li>
-<li><small>10–16 km</small><b>4:44</b><span>Work · 1:15:59</span></li>
-<li><small>16–21.1 km</small><b>4:43</b><span>Race · 1:40:00</span></li></ol>
-<p class="rfoot">Sun 20 Dec · 07:00 · Taipei City Hall · watch reads long, so aim for 4:41 · check 47:35 at 10 km</p>
+<li><small>0–5 km</small><b>4:20</b><span>Hold back · 21:40</span></li>
+<li><small>5–10 km</small><b>4:16</b><span>Settle · 43:00</span></li>
+<li><small>10–16 km</small><b>4:16</b><span>Stay on it · 1:08:36</span></li>
+<li><small>16–21.1 km</small><b>4:12</b><span>Race · 1:30:00</span></li></ol>
+<p class="rfoot">Sun 7 Mar · 國道馬 · Wugu–Xizhi elevated freeway · watch reads long, so aim for 4:13 · check 43:00 at 10 km</p>
 </div></section>
 
 <section class="slide tint" id="coach" data-t="Coach"><div class="wrap">
 <p class="kick"></p>
 <h2>Coach's read</h2>
 <div class="cols3">
-<div><h3 class="ok">✓ Working</h3><ul><li><b>1:47:06</b><span>Best half, 20 Sep · 14 min faster than Taipei 2025</span></li><li><b>59</b><span>VO2 max, up from 53 in Nov 2025</span></li><li><b>1.3%</b><span>HR drift over 16.7 km, 26 Nov</span></li></ul></div>
-<div><h3 class="lim">! Limiting</h3><ul><li><b>1 run</b><span>In all of October</span></li><li><b>149–160 bpm</b><span>Every road run since Nov · Sep easy runs were 135–137</span></li><li><b>5 h 58</b><span>Average sleep, last 30 days</span></li></ul></div>
-<div><h3>→ Fix</h3><ul><li><b>47:35</b><span>Your 10 km split for 1:40 · behind it, ease to 4:55 and still PB</span></li><li><b>≤ 145 bpm</b><span>Easy runs until race day</span></li><li><b>7–8 h</b><span>Sleep, every night this week</span></li></ul></div>
+<div><h3 class="ok">✓ Working</h3><ul><li><b>1:38:38</b><span>Taipei Half, 20 Dec · beat 1:40, 8½ min faster than Sep</span></li><li><b>4:21</b><span>Average, km 16–21 · you had more left</span></li><li><b>58–59</b><span>VO2 max, holding at its best</span></li></ul></div>
+<div><h3 class="lim">! Limiting</h3><ul><li><b>4:52</b><span>Km 11–15 · heart rate fell to 160: focus dipped, not fitness</span></li><li><b>23 km</b><span>Running per week, last 30 days</span></li><li><b>5 h 58</b><span>Average sleep, recorded nights, last 30 days</span></li></ul></div>
+<div><h3>→ Fix</h3><ul><li><b>45–55 km</b><span>Per week by February</span></li><li><b>4:16 flat</b><span>Race pace for sub-90 · no mid-race sag</span></li><li><b>7–8 h</b><span>Sleep, every night</span></li></ul></div>
 </div>
 <div class="zones" aria-label="Running heart-rate zones">
 <div style="border-color:#f3b9ab"><b>≤ 145</b><span>Easy · easy runs</span></div>
-<div style="border-color:#ea8a73"><b>146–158</b><span>Steady · avoid</span></div>
-<div style="border-color:#e0452b"><b>159–168</b><span>Threshold · race km 5–16</span></div>
-<div style="border-color:#9e2c17"><b>169+</b><span>Hard · last 5 km</span></div></div>
+<div style="border-color:#ea8a73"><b>146–158</b><span>Steady · long-run finishes</span></div>
+<div style="border-color:#e0452b"><b>159–168</b><span>Threshold · Tuesday sessions</span></div>
+<div style="border-color:#9e2c17"><b>169+</b><span>Hard · intervals, last 5 km</span></div></div>
 <p class="fine">Running heart-rate zones, bpm. From your data, not medical advice.</p>
+</div></section>
+
+<section class="slide" id="plan" data-t="Plan"><div class="wrap">
+<p class="kick"></p>
+<h2>11 weeks to sub-90</h2>
+<ol class="pl" id="pl"></ol>
+<div class="pills"><span>Easy ≤ 145 bpm · 5:45–6:15</span><span>Threshold 4:20 → 4:10</span><span>Race pace 4:16</span><span>Intervals 3:55 → 3:48</span></div>
 </div></section>
 
 <section class="slide" id="week" data-t="Week"><div class="wrap">
 <p class="kick"></p>
-<h2>Race week</h2>
+<h2 id="wkH">This week</h2>
 <ul class="wk" id="wk"></ul>
-<div class="pills"><span>Nothing new on race day</span><span>Start with the 1:40 group</span><span>Sip at every station</span></div>
+<div class="pills"><span>Easy means ≤ 145 bpm</span><span>Missed a session? Skip it, don’t stack it</span><span>Sleep 7–8 h</span></div>
 </div></section>
 
 <section class="slide" id="records" data-t="Records"><div class="wrap">
@@ -573,7 +592,7 @@ $('#q').addEventListener('input',()=>{shown=40;log()});
 $('#more').addEventListener('click',()=>{shown+=60;log()});
 $('#pick').addEventListener('change',e=>openAct(e.target.value));
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)openAct(b.dataset.id,true)});
-{const r=new Date(2026,11,20),n=new Date(),d=Math.round((r-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);$('#dleft').textContent=d>0?d:d===0?'Today':'Done';$('#dlab').textContent=d>1?'days to go':d===1?'day to go':d===0?'race day':'race over'}
+{const r=new Date(2027,2,7),n=new Date(),d=Math.round((r-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);$('#dleft').textContent=d>0?d:d===0?'Today':'Done';$('#dlab').textContent=d>1?'days to go':d===1?'day to go':d===0?'race day':'race over'}
 all();
 const SAVED='saved copy from 10 Dec 2026';
 function syncMsg(cls,s,l){const e=$('#sync');e.className='sync '+cls;e.title=l;e.querySelector('span').textContent=s}
@@ -593,9 +612,36 @@ const roC=new ResizeObserver(()=>draw.cum());roC.observe($('#cum'));
 const roV=new ResizeObserver(()=>draw.vol());roV.observe($('#vol'));
 const roS=new ResizeObserver(()=>draw.spl());roS.observe($('#spl'));
 const roP=new ResizeObserver(()=>drawPg());roP.observe($('#pg'));
-const WEEK=[['2026-12-10','Easy 30–35 min at ≤145 bpm, or rest'],['2026-12-11','Rest, or a 45 min easy spin'],['2026-12-12','Rehearsal · 3 km easy, 7 km at race pace, 2 km easy',1],['2026-12-13','Easy flat ride, 60–75 min'],['2026-12-14','Rest'],['2026-12-15','3 × 2 km at 4:40, 2 min jog between',1],['2026-12-16','Easy 35 min + 4 strides'],['2026-12-17','Easy 25 min with 3 × 1 km at 4:44'],['2026-12-18','Rest · carbs at every meal'],['2026-12-19','Shakeout 15–20 min · bib · bed by 21:30'],['2026-12-20','Race 07:00 · gels at 8 and 15 km',2]];
-function week(){const n=new Date(),td=n.getFullYear()+'-'+two(n.getMonth()+1)+'-'+two(n.getDate()),L=WEEK.filter(w=>w[0]>=td),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  $('#wk').innerHTML=L.length?L.map(w=>{const d=pd(w[0]),now=w[0]===td;return`<li class="${now?'now ':''}${w[2]===1?'key':w[2]===2?'race':''}"><b>${DN[d.getDay()]} ${d.getDate()}</b><span>${esc(w[1])}${now?'<em>Today</em>':''}</span></li>`}).join(''):'<li><b>Done</b><span>Race over. Rest up.</span></li>'}
+// Sub-90 block for 國道馬 (Sun 7 Mar 2027). [Monday, km, Tue, Thu, Sun, tag]
+const PLAN=[['2026-12-21',20,'Easy 25–30 min, or rest','Easy 35 min','10 km easy','Recovery'],
+['2026-12-28',35,'5 × 1 km @ 4:20 · 90 s jog','Easy 40 min + 6 strides','16 km easy'],
+['2027-01-04',42,'3 × 2 km @ 4:18 · 2 min jog','6 × 800 m @ 3:58 · 2 min jog','18 km easy'],
+['2027-01-11',46,'4 × 2 km @ 4:15 · 2 min jog','8 km with 4 km @ 4:35','19 km, last 3 @ 4:25'],
+['2027-01-18',32,'Easy 40 min + 6 strides','Easy 35 min','Test · 10 km all-out, ≤ 43:00','Lighter + test'],
+['2027-01-25',50,'3 × 3 km @ 4:12 · 2 min jog','5 × 1 km @ 3:52 · 2 min jog','20 km with 2 × 4 km @ 4:18'],
+['2027-02-01',54,'20 min @ 4:10 + 4 × 200 m','8 × 600 m @ 3:50 · 90 s jog','22 km, last 6 @ 4:16','Biggest week'],
+['2027-02-08',40,'Easy 40 min + 6 strides','Easy 40 min','Test · 10 km ≤ 41:30','Lighter + test'],
+['2027-02-15',52,'3 × 4 km @ 4:14 · 2 min jog','5 × 1 km @ 3:48 · 2 min jog','20 km with 10 km @ 4:16'],
+['2027-02-22',40,'2 × 5 km @ 4:14 · 3 min jog','6 × 800 m @ 3:50 · 2 min jog','15 km with 7 km @ 4:16','Taper'],
+['2027-03-01',30,'3 × 2 km @ 4:14 · 2 min jog','Easy 20 min + 4 × 1 min @ 4:14','國道馬 · 1:30:00','Race week']];
+const DAYX={'2026-12-21':['Rest · day after Taipei'],'2026-12-23':['Rest, or an easy 45 min spin'],'2026-12-26':['Easy 40 min + 4 strides'],
+'2027-03-03':['Easy 35 min'],'2027-03-05':['Rest · carbs at every meal'],'2027-03-06':['Shakeout 15 min + 4 strides · bib · early night'],
+'2027-03-07':['Race · 國道馬 · first km 4:20, then 4:16 · gels at 7 and 14 km',2]};
+const dk=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate()),addD=(d,k)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+k),
+  MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function weekDays(w){const km=w[1],ez=km>=50?50:km>=40?45:35,key=t=>/Easy|Rest/.test(t)?0:1;
+  const D=[['Rest, or an easy 45 min spin'],[w[2],key(w[2])],['Easy '+ez+' min'],[w[3],key(w[3])],['Rest'],['Easy '+ez+' min + 6 strides'],[w[4],1]];
+  return D.map((x,k)=>{const d=addD(pd(w[0]),k),o=DAYX[dk(d)];return[d].concat(o||x)})}
+function plan(){const td=dk(new Date());
+  $('#pl').innerHTML=PLAN.map((w,i)=>{const s0=pd(w[0]),e=dk(addD(s0,6)),c=td>e?'past':td>=w[0]?'now':'',t=w[5]||'',
+    cls=[c,/test/i.test(t)?'t':'',/Race/.test(t)?'race':''].join(' ').trim();
+    return`<li class="${cls}"><b>W${i+1} · ${s0.getDate()} ${MN[s0.getMonth()]}<small>${w[1]} km${t?' · '+esc(t):''}</small></b><span><i>Tue</i>${esc(w[2])}</span><span><i>Thu</i>${esc(w[3])}</span><span><i>Sun</i>${esc(w[4])}</span></li>`}).join('')}
+plan();
+function week(){const n=new Date(),td=dk(n);let wi=PLAN.findIndex(w=>td<=dk(addD(pd(w[0]),6)));
+  if(wi<0){$('#wkH').textContent='Block done';$('#wk').innerHTML='<li><b>Done</b><span>Race over. Rest up.</span></li>';return}
+  const w=PLAN[wi];$('#wkH').textContent='Week '+(wi+1)+' of '+PLAN.length+(w[5]?' · '+w[5]:'');
+  $('#wk').innerHTML=weekDays(w).map(([d,txt,f])=>{const k=dk(d),now=k===td,past=k<td;
+    return`<li class="${now?'now ':''}${past?'past ':''}${f===1?'key':f===2?'race':''}"><b>${DN[d.getDay()]} ${d.getDate()}</b><span>${esc(txt)}${now?'<em>Today</em>':''}</span></li>`}).join('')}
 week();
 const SL=[...document.querySelectorAll('.slide')];let si=-1;
 $('#nav').innerHTML=SL.map(s=>`<a href="#${s.id}">${esc(s.dataset.t)}</a>`).join('');$('#nav').addEventListener('scroll',e=>e.target.classList.toggle('nsl',e.target.scrollLeft>2),{passive:true});
